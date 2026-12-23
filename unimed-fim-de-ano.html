@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UNIMED Goiânia — Year-End</title>
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css?family=DM+Sans:400,500,700%7CFahkwang:400,500,600,700&display=swap" rel="stylesheet">
+<style>
+/* Webflow base (the parts this page uses) */
+html{height:100%;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%}
+img{max-width:100%;vertical-align:middle;display:inline-block;border:0}
+h1,h2,h3,h4,h5,h6{font-weight:bold}
+p{margin-top:0;margin-bottom:10px}
+blockquote{margin:0 0 10px}
+figure{margin:0 0 10px}
+.w-button{color:#fff;line-height:inherit;cursor:pointer;background-color:#3898ec;border:0;border-radius:0;padding:9px 15px;text-decoration:none;display:inline-block}
+.w-richtext:before,.w-richtext:after{content:" ";grid-area:1/1/2/2;display:table}
+.w-richtext:after{clear:both}
+.w-richtext figure{position:relative;max-width:60%}
+.w-richtext figure img{width:100%}
+.w-richtext figure.w-richtext-align-fullwidth{text-align:center;clear:both;width:100%;max-width:100%!important;display:block;margin-left:0;margin-right:0}
+.w-richtext figure.w-richtext-align-fullwidth>div{display:inline-block;padding-bottom:inherit;width:100%}
+.w-nav{z-index:1000;position:relative}
+.w-nav-brand{float:left;color:#333;text-decoration:none;position:relative}
+.w-nav-button{float:right;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;font-size:24px;position:relative}
+.w-nav-overlay{width:100%;position:absolute;top:100%;left:0;right:0;overflow:hidden;display:none}
+.w-nav-overlay.open{display:block}
+
+/* Site styles (from the original stylesheet) */
+:root{--background:#faefe5;--paragraphs:#5b5753;--heading:#151414;--accent-1:#f5d371;--light:#fefaf7;--shadow:#33302c0d;--accent-2:#9edef9;--accent-3:#fabdaa;--border:#ded2c5}
+.w-layout-grid{grid-row-gap:16px;grid-column-gap:16px;grid-template-rows:auto auto;grid-template-columns:1fr 1fr;grid-auto-columns:1fr;display:grid}
+body{background-color:var(--background);color:var(--paragraphs);flex-direction:column;justify-content:flex-start;font-family:DM Sans,sans-serif;font-size:18px;line-height:170%;display:flex}
+h1{color:var(--heading);margin-top:0;margin-bottom:28px;font-family:Fahkwang,sans-serif;font-size:64px;font-weight:400;line-height:120%}
+h2{color:var(--heading);margin-top:0;margin-bottom:23px;font-family:Fahkwang,sans-serif;font-size:50px;font-weight:400;line-height:128%}
+h3{color:var(--heading);margin-top:0;margin-bottom:21px;font-family:Fahkwang,sans-serif;font-size:38px;font-weight:400;line-height:130%}
+h4{color:var(--heading);margin-top:0;margin-bottom:19px;font-family:Fahkwang,sans-serif;font-size:30px;font-weight:400;line-height:135%}
+h5{color:var(--heading);margin-top:0;margin-bottom:17px;font-family:Fahkwang,sans-serif;font-size:24px;font-weight:400;line-height:138%}
+p{margin-bottom:28px}
+a{border-bottom:2px solid var(--accent-1);color:var(--heading);text-decoration:none;transition:border-width .2s cubic-bezier(.25,.46,.45,.94),border-color .2s cubic-bezier(.25,.46,.45,.94)}
+a:hover{border-bottom-color:var(--heading)}
+strong{color:var(--heading);font-weight:500}
+blockquote{border-left:2px solid var(--accent-1);color:var(--heading);margin-bottom:28px;margin-left:18px;padding:2px 24px;font-size:20px;font-style:italic;line-height:170%}
+figure{border-radius:10px;margin-top:38px;margin-bottom:38px;overflow:hidden}
+figcaption{background-color:var(--light);text-align:center;margin-top:0;padding:14px 10px;font-size:16px;line-height:150%}
+.text-link{color:var(--heading);font-size:18px;font-weight:500;line-height:140%}
+.navbar{background-color:#0000;flex-direction:row;justify-content:center;align-items:center;margin-top:30px;margin-left:40px;margin-right:40px;display:flex;position:fixed;top:0%;left:0%;right:0%}
+.nav-block{justify-content:space-between;align-items:center;width:100%;display:flex}
+.brand{border-bottom-style:none;justify-content:center;align-items:center;padding:5px;display:flex}
+.nav-link{text-align:right;border-bottom-style:none;padding:12px 0;font-size:18px;font-weight:500;line-height:140%;transition:padding-right .3s cubic-bezier(.25,.46,.45,.94);display:block}
+.nav-link:hover{padding-right:8px}
+.nav{justify-content:center;align-items:center;display:flex}
+.nav-menu{background-color:var(--light);border-radius:10px;flex-direction:column;margin-top:10px;padding:15px 25px;display:flex;position:absolute;bottom:auto;left:auto}
+.logo{height:20px}
+.logo-text{font-family:Fahkwang,sans-serif;font-size:20px;line-height:20px;color:var(--heading);white-space:nowrap}
+.menu-button{padding:0}
+.icon-menu{width:12px;height:12px}
+.block-menu-button{justify-content:center;align-items:center;display:flex}
+.icon-menu-bg{z-index:50;background-color:var(--light);width:44px;height:44px;box-shadow:0 15px 40px 0 var(--shadow);border-radius:50%;justify-content:center;align-items:center;margin-left:12px;display:flex;position:relative}
+.section-hero{transform-origin:50% 0;flex-direction:column;justify-content:flex-start;align-items:center;margin-top:auto;padding-top:40px;padding-left:40px;padding-right:40px;display:flex}
+.content{flex-direction:column;justify-content:center;align-items:center;width:100%;max-width:1320px;display:flex}
+.project-info{color:var(--heading);font-size:16px;font-weight:500}
+.section-footer{justify-content:space-between;align-items:center;margin-top:auto;padding:50px 40px;display:flex}
+.footer{flex-direction:row;justify-content:center;align-items:center;display:flex}
+.link-footer{opacity:.5;border-bottom-style:none;margin-left:16px;margin-right:16px;font-size:16px;font-weight:500;line-height:140%;transition:opacity .2s cubic-bezier(.25,.46,.45,.94)}
+.link-footer:hover{opacity:1}
+.section-banner{flex-direction:column;justify-content:center;align-items:center;padding-top:5vw;padding-left:40px;padding-right:40px;display:flex}
+.grid-banner{grid-column-gap:0px;grid-row-gap:0px;background-color:var(--heading);border-radius:10px;grid-template-rows:auto;grid-template-columns:1fr 1.5fr;width:100%;overflow:hidden}
+.block-banner-text{padding-top:5vw;padding-bottom:5vw;padding-left:17%}
+.heading-banner{color:var(--light);margin-bottom:45px}
+.button{background-color:var(--accent-1);color:var(--heading);border-bottom-style:none;border-radius:10px;padding:16px 38px;font-size:18px;font-weight:500;line-height:140%;transition-property:transform,background-color;transition-duration:.3s,.3s}
+.button:hover{background-color:var(--accent-2);transform:scale(.95)}
+.grid-banner-image{grid-column-gap:2vw;grid-row-gap:0vw;width:100%;transform-style:preserve-3d;grid-template-rows:auto;grid-template-columns:1fr 1fr 1fr;grid-auto-flow:column;align-items:start;position:absolute;transform:translate(10%)rotateX(34deg)rotateY(-9deg)rotateZ(26deg)}
+.grid-banner---row-1{grid-column-gap:0vw;grid-row-gap:2vw;grid-template-rows:auto;grid-template-columns:1fr;grid-auto-flow:row;transform:translate(0)}
+.image-banner{object-fit:cover;border-radius:10px;width:100%}
+.grid-banner---row-2{grid-column-gap:0vw;grid-row-gap:2vw;grid-template-rows:auto;grid-template-columns:1fr;grid-auto-flow:row;margin-top:120px}
+.grid-banner---row-3{grid-column-gap:0vw;grid-row-gap:2vw;grid-template-rows:auto;grid-template-columns:1fr;grid-auto-flow:row;margin-top:240px}
+.block-banner-image{perspective:1700px;flex-direction:column;justify-content:center;align-items:flex-end;display:flex;position:relative;transform:perspective(1000px)}
+.block-single-page{flex-direction:column;justify-content:flex-start;align-items:flex-start;width:100%;margin-top:64px;padding-top:2vw;padding-bottom:2vw;display:flex}
+.heading-single-page{max-width:850px}
+.main-project-image{object-fit:cover;border-radius:10px;width:100%;margin-top:40px;margin-bottom:2vw}
+.block-project-description{width:100%;margin-top:6px}
+.project-description{border-left:1px solid var(--border);margin-top:15px;margin-bottom:15px;padding-left:30px;padding-right:80px;display:inline-block}
+.heading-description{margin-bottom:0}
+.text-description{opacity:.5;color:var(--heading);font-size:14px;font-weight:500;line-height:140%}
+.rich-text-block{width:100%;max-width:960px;margin-top:40px;margin-bottom:1vw}
+@media screen and (max-width:991px){h1{font-size:52px}h2{font-size:42px}h3{font-size:33px}h4{font-size:26px}h5{font-size:21px}.section-footer{padding-top:40px;padding-bottom:40px}.section-banner{padding-top:6vw}.block-banner-text{padding-top:6vw;padding-bottom:6vw}.heading-banner{font-size:32px}.block-single-page{margin-top:75px;padding-top:3vw;padding-bottom:3vw}.main-project-image{margin-bottom:3vw}.project-description{padding-left:25px;padding-right:70px}}
+@media screen and (max-width:767px){h1{font-size:42px}h2{font-size:34px}h3{font-size:27px}h4{font-size:22px}h5{font-size:19px}.navbar{margin-top:20px;margin-left:6%;margin-right:6%}.section-hero{padding-top:20px;padding-left:2%;padding-right:2%}.section-footer{flex-direction:column;padding:30px 6%}.footer{padding-top:12px;padding-bottom:12px}.section-banner{padding-top:8vw;padding-left:2%;padding-right:2%}.grid-banner{grid-template-rows:auto auto;grid-template-columns:1fr}.block-banner-text{text-align:center;padding:10vw 10% 0}.grid-banner-image{place-items:start stretch;height:620px;position:relative;transform:translate(0%)rotateX(34deg)rotateY(-9deg)rotateZ(17deg)}.block-single-page{padding-top:6vw;padding-left:4%;padding-right:4%}.main-project-image{margin-bottom:4vw}.rich-text-block{padding-left:4%;padding-right:4%}}
+@media screen and (max-width:479px){h1{font-size:34px}h2{font-size:28px}h3{font-size:23px}h4{font-size:20px}h5{font-size:17px}.section-footer{padding-top:10px;padding-bottom:10px}.footer{flex-direction:column}.link-footer{padding-top:10px;padding-bottom:10px}.grid-banner-image{height:540px}.project-description{margin-top:10px;margin-bottom:10px;padding-right:40px}}
+
+/* Interaction initial states */
+[data-view]{opacity:0;transform:translate3d(0,25px,0)}
+.nav-menu{transition:transform 400ms cubic-bezier(.785,.135,.15,.86)}
+.w-nav-overlay .nav-menu{right:0}
+.w-richtext figure video{display:block;background:#151414}
+.w-richtext figure.w-richtext-align-fullwidth>div.reels-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:var(--light);padding:12px}
+.reels-grid video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:6px;background:#151414}
+@media screen and (max-width:767px){.reels-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div data-collapse="all" class="navbar w-nav" id="navbar">
+ <div class="nav-block">
+  <div class="nav"><a href="index.html" class="brand w-nav-brand"><span class="logo-text">Gabriel Vilela</span></a></div>
+  <div class="nav">
+   <div class="menu-button w-nav-button" id="menuBtn" role="button" aria-label="Menu" aria-expanded="false" tabindex="0">
+    <div class="block-menu-button"><div class="block-text-link"><div class="text-link">Menu<br></div></div><div class="icon-menu-bg"><svg class="icon-menu" fill="none" height="8" viewBox="0 0 12 8" width="12" aria-hidden="true"><g stroke="#151414" stroke-linecap="square" stroke-linejoin="round" stroke-width="2"><path d="m1 7h9.625"/><path d="m1 1h9.625"/></g></svg></div></div>
+   </div>
+  </div>
+ </div>
+ <div class="w-nav-overlay" id="overlay"><nav role="navigation" class="nav-menu" id="navMenu"><a href="index.html" class="nav-link">Home</a><a href="index.html#work" class="nav-link">Projects</a><a href="index.html#about" class="nav-link">About</a><a href="index.html#contact" class="nav-link">Contact</a></nav></div>
+</div>
+
+<div class="section-hero"><div class="content">
+ <div class="block-single-page">
+  <div data-view="50" class="project-info">Year-End Campaign &amp; Film</div>
+  <h1 data-view="150" class="heading-single-page">UNIMED Goiânia — Year-End</h1>
+  <div data-view="250" class="block-project-description"><div class="project-description"><div class="text-description">Year</div><h5 class="heading-description">2026</h5></div><div class="project-description"><div class="text-description">Role</div><h5 class="heading-description">Art Director</h5></div><div class="project-description"><div class="text-description">Company</div><h5 class="heading-description">ZF Comunicação</h5></div></div>
+ </div>
+ <img data-view="350" src="img/jz/unimed-fimdeano.jpg" alt="UNIMED Goiânia — Year-End" class="main-project-image">
+ <div data-view="50" class="rich-text-block w-richtext"><p>Unimed Goiânia’s year-end campaign is built on one line: “Cuidar é um verdadeiro presente” — caring is a true gift. A family Christmas at home, signed off with that line written in light.</p><h3>The film</h3><p>The 60-second film premiered regionally during a Fantástico commercial break on TV Globo.</p><p>I led the art direction for the film, working with ZF Comunicação, the production company Ação Filmes and director João Menino.</p><figure class="w-richtext-align-fullwidth w-richtext-figure-type-video"><div><video src="vid/film-60.mp4" poster="vid/film-poster.jpg" controls playsinline preload="metadata"></video></div><figcaption>Film · 60 seconds</figcaption></figure><h3>Art direction</h3><p>The art direction covered colour grading, set design and wardrobe approval.</p><h3>Out-of-home</h3><p>The concept carried into three 9×3 m billboards: one institutional piece and two for the Cuidar Mais and Aurum plans.</p><p>The same light, setting and family hold the series together while each piece serves a different objective.</p><figure class="w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img alt="" src="img/fda/outdoor-institucional.jpg" loading="lazy"></div><figcaption>Institutional billboard · 9×3 m</figcaption></figure><figure class="w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img alt="" src="img/fda/outdoor-cuidar-mais.jpg" loading="lazy"></div><figcaption>Cuidar Mais plan · 9×3 m</figcaption></figure><figure class="w-richtext-align-fullwidth w-richtext-figure-type-image"><div><img alt="" src="img/fda/outdoor-aurum.jpg" loading="lazy"></div><figcaption>Aurum plan · 9×3 m</figcaption></figure><h3>30-second film and Reels</h3><p>A 30-second film for the Cuidar Mais plan and Reels with offers for the Aurum and Cuidar Mais plans extended the campaign to TV and social.</p><figure class="w-richtext-align-fullwidth w-richtext-figure-type-video"><div><video src="vid/film-30.mp4" poster="vid/film-30-poster.jpg" controls playsinline preload="metadata"></video></div><figcaption>Cuidar Mais plan · 30 seconds</figcaption></figure><figure class="w-richtext-align-fullwidth reels-figure"><div class="reels-grid"><video src="vid/reel-aurum-avo.mp4" poster="vid/reel-aurum-avo.jpg" controls playsinline preload="metadata"></video><video src="vid/reel-cm-familia.mp4" poster="vid/reel-cm-familia.jpg" controls playsinline preload="metadata"></video><video src="vid/reel-cm-pai-avo.mp4" poster="vid/reel-cm-pai-avo.jpg" controls playsinline preload="metadata"></video><video src="vid/reel-aurum-pai.mp4" poster="vid/reel-aurum-pai.jpg" controls playsinline preload="metadata"></video></div><figcaption>Reels · Aurum and Cuidar Mais plans</figcaption></figure><h4>Project</h4><p><strong>Client</strong><br>Unimed Goiânia</p><p><strong>Agency</strong><br>ZF Comunicação</p><p><strong>Production</strong><br>Ação Filmes</p><p><strong>Director</strong><br>João Menino</p><p><strong>Art Direction</strong><br>Gabriel Vilela</p><p><strong>Scope</strong><br>Art Direction<br>Colour Grading<br>Set Design<br>Wardrobe Approval<br>Film<br>Out-of-Home<br>Social Media</p></div>
+</div></div>
+
+<div class="section-banner">
+ <div class="w-layout-grid grid-banner" id="gridBanner">
+  <div class="block-banner-text"><h2 class="heading-banner">Ready to start working on your next project?</h2><a href="index.html#contact" class="button w-button">Get in touch!</a></div>
+  <div class="block-banner-image"><div class="w-layout-grid grid-banner-image">
+   <div class="w-layout-grid grid-banner---row-1"><img src="img/gama/jz-b1.jpg" alt="" class="image-banner"><img src="img/gama/jz-b2.jpg" alt="" class="image-banner"><img src="img/gama/jz-b3.jpg" alt="" class="image-banner"></div>
+   <div class="w-layout-grid grid-banner---row-2"><img src="img/gama/jz-b4.jpg" alt="" class="image-banner"><img src="img/gama/jz-b5.jpg" alt="" class="image-banner"><img src="img/gama/jz-b6.jpg" alt="" class="image-banner"></div>
+   <div class="w-layout-grid grid-banner---row-3"><img src="img/gama/jz-b7.jpg" alt="" class="image-banner"><img src="img/gama/jz-b8.jpg" alt="" class="image-banner"><img src="img/gama/jz-b9.jpg" alt="" class="image-banner"></div>
+  </div></div>
+ </div>
+</div>
+<div class="section-footer"><div class="footer"><a href="index.html" class="link-footer">Made by Gabriel Vilela</a></div></div>
+
+<script>
+/* Reproduces the page's interactions:
+   - "View" fades: opacity 0 -> 1 and 25px -> 0 over 800ms (outQuad) after 50/150/250/350ms, when scrolled into view.
+   - Banner view: rows rotateX(-15deg)+opacity 0 -> 0deg+1 at 100/200/300ms, heading and button -65px -> 0 at 400/500ms, 1000ms outQuad.
+   - Banner scroll: rows move from -6/15/-19vw to 15/-19/6vw across the banner's pass through the viewport (inOutSine, smoothing 97).
+   - Menu button hover: label moves 16px, circle scales to .27 and turns #9edef9, icon fades (400ms outQuad).
+   - Menu open: icon rotates 90deg, label fades, label block moves 20px; menu slides down (400ms ease-in-out-circ). */
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const outQuad=t=>t*(2-t), inOutSine=t=>-(Math.cos(Math.PI*t)-1)/2;
+const tween=(dur,delay,fn,ease=outQuad)=>{if(reduce){fn(1);return}const t0=performance.now()+delay;const step=now=>{const k=Math.min(1,Math.max(0,(now-t0)/dur));fn(ease(k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const lerp=(a,b,k)=>a+(b-a)*k;
+
+/* view fades */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,d=+el.dataset.view;
+ tween(800,d,k=>{el.style.opacity=k;el.style.transform=`translate3d(0,${lerp(25,0,k)}px,0)`})}),{threshold:0});
+document.querySelectorAll('[data-view]').forEach(el=>io.observe(el));
+
+/* banner */
+const gb=document.getElementById('gridBanner');
+const rows=[1,2,3].map(i=>gb.querySelector('.grid-banner---row-'+i));
+const head=gb.querySelector('.heading-banner'),btn=gb.querySelector('.button');
+const rot=[-15,-15,-15];let ty=[-6,15,-19],tyT=[-6,15,-19];
+const paint=()=>rows.forEach((r,i)=>r.style.transform=`translate3d(0,${ty[i]}vw,0) rotateX(${rot[i]}deg)`);
+rows.forEach(r=>r.style.opacity=0);[head,btn].forEach(e=>{e.style.opacity=0;e.style.transform='translate3d(-65px,0,0)'});paint();
+const bio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;bio.unobserve(gb);
+ rows.forEach((r,i)=>tween(1000,100*(i+1),k=>{rot[i]=lerp(-15,0,k);r.style.opacity=k;paint()}));
+ [[head,400],[btn,500]].forEach(([el,d])=>tween(1000,d,k=>{el.style.opacity=k;el.style.transform=`translate3d(${lerp(-65,0,k)}px,0,0)`}))}),{threshold:0});
+bio.observe(gb);
+const A=[-6,15,-19],B=[15,-19,6];
+const target=()=>{const r=gb.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight+r.height)));const e=inOutSine(p);tyT=A.map((a,i)=>lerp(a,B[i],e))};
+const loop=()=>{target();ty=ty.map((v,i)=>reduce?tyT[i]:v+(tyT[i]-v)*0.03);paint();requestAnimationFrame(loop)};
+target();ty=tyT.slice();loop();
+
+/* menu */
+const mb=document.getElementById('menuBtn'),ov=document.getElementById('overlay'),menu=document.getElementById('navMenu');
+const tl=mb.querySelector('.text-link'),btl=mb.querySelector('.block-text-link'),bg=mb.querySelector('.icon-menu-bg'),ic=mb.querySelector('.icon-menu');
+let open=false,hov=0,rotI=0,opT=1,mvB=0;
+const st={tx:0,sc:1,c:[254,250,247],io:1};
+const apply=()=>{tl.style.transform=`translate3d(${st.tx}px,0,0)`;tl.style.opacity=opT;btl.style.transform=`translate3d(${mvB}px,0,0)`;bg.style.transform=`scale(${st.sc})`;bg.style.backgroundColor=`rgb(${st.c.map(Math.round).join(',')})`;ic.style.opacity=st.io;ic.style.transform=`rotate(${rotI}deg)`};
+const hover=on=>{const f={...st,c:st.c.slice()},t=on?{tx:16,sc:.27,c:[158,222,249],io:0}:{tx:0,sc:1,c:[254,250,247],io:1};tween(400,0,k=>{st.tx=lerp(f.tx,t.tx,k);st.sc=lerp(f.sc,t.sc,k);st.c=f.c.map((v,i)=>lerp(v,t.c[i],k));st.io=lerp(f.io,t.io,k);apply()})};
+mb.addEventListener('mouseenter',()=>hover(true));mb.addEventListener('mouseleave',()=>hover(false));
+const inOutCirc=t=>t<.5?(1-Math.sqrt(1-4*t*t))/2:(Math.sqrt(1-Math.pow(-2*t+2,2))+1)/2;
+const setOpen=o=>{open=o;mb.setAttribute('aria-expanded',o);const f=[rotI,opT,mvB],t=o?[90,0,20]:[0,1,0];
+ tween(400,0,k=>{rotI=lerp(f[0],t[0],k);opT=lerp(f[1],t[1],k);mvB=lerp(f[2],t[2],k);apply()},inOutCirc);
+ if(o){ov.classList.add('open');ov.style.height=(document.documentElement.scrollHeight)+'px';menu.style.transition='none';menu.style.transform=`translateY(${-(menu.offsetHeight+10)}px)`;menu.offsetHeight;menu.style.transition='';menu.style.transform='translateY(0)'}
+ else{menu.style.transform=`translateY(${-(menu.offsetHeight+10)}px)`;setTimeout(()=>{if(!open)ov.classList.remove('open')},400)}};
+mb.addEventListener('click',()=>setOpen(!open));
+mb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setOpen(!open)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&open)setOpen(false)});
+document.addEventListener('click',e=>{if(open&&!e.target.closest('#menuBtn')&&!e.target.closest('#navMenu'))setOpen(false)});
+apply();
+})();
+</script>
+</body>
+</html>
