@@ -2,164 +2,485 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Gabriel Vilela | Branding, Art Direction &amp; Design</title>
-<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Gabriel Vilela</title>
+<meta name="claude:search" content="Portfolio of an art director. Projects stand as curved screens along a ring in a dark 3D space over a grid floor; scroll or drag to move along it and open a project to see its film, key visuals and applications. Also a full project index, a profile and a contact panel framed by a chrome ring.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css?family=DM+Sans:400,500,700%7CFahkwang:400,500,600,700&display=swap" rel="stylesheet">
-<link href="jz.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Covers never crop: the image keeps its own proportions; between 0 and 1199 px the cover switches to a vertical video loop */
-.link-block-image-project{align-self:center}
-.block-image-project{height:auto}
-.image-project{height:auto;display:block}
-.cover-video{display:none;width:min(100%,calc(85vh*9/16));aspect-ratio:9/16;object-fit:cover;background:#151414}
-.collection-item.is-vertical .link-block-image-project{justify-content:center}
-.collection-item.is-vertical .block-image-project{width:auto}
-.collection-item.is-vertical .image-project{display:none}
-.collection-item.is-vertical .cover-video{display:block}
-@media screen and (max-width:767px){.cover-video{width:100%;max-width:calc(85vh*9/16)}}
+:root{--ink:#fff;--bg:#000}
+html{font-size:calc(100vw/150)}
+@media (max-width:600px){html{font-size:7px}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;-webkit-font-smoothing:antialiased}
+body{font:1.400rem/1.4 Geist,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;background:none;border:0;padding:0;cursor:pointer}
+.label{font-size:1rem;font-weight:500;line-height:1.4;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div data-collapse="all" class="navbar w-nav" id="navbar">
- <div class="nav-block">
-  <div class="nav"><a href="index.html" class="brand w-nav-brand"><span class="logo-text">Gabriel Vilela</span></a></div>
-  <div class="nav">
-   <div class="menu-button w-nav-button" id="menuBtn" role="button" aria-label="Menu" aria-expanded="false" tabindex="0">
-    <div class="block-menu-button"><div class="block-text-link"><div class="text-link">Menu<br></div></div><div class="icon-menu-bg"><svg class="icon-menu" fill="none" height="8" viewBox="0 0 12 8" width="12" aria-hidden="true"><g stroke="#151414" stroke-linecap="square" stroke-linejoin="round" stroke-width="2"><path d="m1 7h9.625"/><path d="m1 1h9.625"/></g></svg></div></div>
-   </div>
-  </div>
+
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;transition:opacity .5s}
+#gl.off{opacity:0}
+.corner{position:fixed;z-index:60;display:flex;gap:0.417rem;align-items:center}
+.tl{top:3.958rem;left:8.021rem}.tr{top:3.958rem;right:8.021rem}.bl{bottom:4.062rem;left:8.021rem}.br{bottom:4.062rem;right:8.021rem}
+.corner .dim{opacity:.5}
+.corner a:hover,.corner button:hover{opacity:1}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:5;transition:opacity .4s}
+.lab{position:absolute;left:0;top:0;font-size:1.667rem;font-weight:500;letter-spacing:-.01em;white-space:nowrap;color:#fff;text-shadow:0 0 1.875rem rgba(0,0,0,.35);will-change:transform}
+.arr{position:absolute;left:0;top:0;width:2.083rem;height:2.083rem;border-radius:50%;background:#000;color:#fff;font-size:1.042rem;line-height:2.083rem;text-align:center;will-change:transform}
+
+</style>
+<canvas id="gl"></canvas>
+<div id="labels"></div>
+<div class="corner tl label"><a href="#">Gabriel Vilela</a></div>
+<div class="corner tr label"><button id="profBtn">Profile</button></div>
+<div class="corner bl label"><a href="#" id="featLink">Featured</a><span>/</span><a href="#full" id="fullLink" class="dim">Full</a></div>
+<div class="corner br label"><button id="contBtn">Contact</button></div>
+
+<style>
+.ringtext{position:fixed;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .45s}
+.ringtext.on{opacity:1;transition-delay:.25s}
+.ringtext.on .in{pointer-events:auto}
+.ringtext .in{width:min(44.792rem,78vw);text-align:center}
+.ringtext p{margin:0}
+.ringtext .meta{margin-top:2.500rem;opacity:.55}
+.ringtext .links{margin-top:2.708rem;display:flex;gap:1.875rem;justify-content:center;flex-wrap:wrap}
+.ringtext .links a{display:inline-flex;align-items:center;min-height:2.500rem}
+.ringtext .links a:hover{opacity:.55}
+#full{position:fixed;inset:0;z-index:20;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s}
+#full.on{opacity:1;pointer-events:auto}
+#idx{width:min(79.167rem,86vw);text-align:center;font-size:2.083rem;line-height:2.3;letter-spacing:-.01em}
+#idx a{white-space:nowrap}
+#idx .dot{margin:0}
+#peek{position:fixed;left:0;top:0;width:23.542rem;aspect-ratio:16/9.6;border-radius:0.833rem;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .25s,transform .25s;z-index:21;background:#111}
+#peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#peek img{width:100%;height:100%;object-fit:contain;display:block}
+</style>
+<div class="ringtext" id="profile"><div class="in">
+ <p>Gabriel Vilela, Brazilian art director based in Goiânia, working on campaigns, brand identity, film and social content for brands and agency teams. Usually leading the visual side of a campaign, from concept and key visual to film, out-of-home, digital and on-site applications.</p>
+ <p class="meta label">Unimed Goiânia · Saneago · GA.MA · Government of Goiás</p>
+ <div class="links label"><a href="https://www.behance.net/gabrielvileladesign" target="_blank" rel="noopener">Behance</a></div>
+</div></div>
+<div class="ringtext" id="contact"><div class="in">
+ <p>Open to art direction roles and projects with studios, agencies and brands anywhere.</p>
+ <div class="links label"><a href="https://www.behance.net/gabrielvileladesign" target="_blank" rel="noopener">Behance</a></div>
+</div></div>
+<div id="full"><div id="idx"></div></div>
+<div id="peek"><img alt=""></div>
+
+<style>
+#proj{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;transition:opacity .4s}
+#proj.on{opacity:1;pointer-events:auto}
+#proj .side-peek{position:absolute;top:10.7%;bottom:10.7%;width:130rem;border-radius:1.979rem;background:#3a3a3a;cursor:pointer;transition:background .2s}
+#proj .side-peek:hover{background:#505050}
+#proj .prev{right:calc(100% - 2.500rem)}#proj .next{left:calc(100% - 2.500rem)}
+#panel{position:absolute;top:1.979rem;bottom:1.979rem;left:5rem;right:5rem;background:#fff;color:#000;border-radius:1.979rem;overflow:hidden;transform:translateY(3.125rem);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+#proj.on #panel{transform:none}
+#pScroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+#pScroll::-webkit-scrollbar{display:none}
+#pGrid{display:grid;grid-template-columns:54.062rem 70rem;column-gap:3.958rem;padding:4.062rem 0 8.333rem 3.958rem}
+#pSide{position:sticky;top:4.062rem;align-self:start}
+#pSide h1{font-size:4.500rem;line-height:1.4;font-weight:400;letter-spacing:-.025em;margin:0}
+#pSide .desc{font-size:1.600rem;line-height:1.4;max-width:40rem;margin-top:1.979rem}
+#pSide .desc p{margin:0 0 1.042rem}
+#pSide .pills{display:flex;gap:0.208rem;flex-wrap:wrap;margin-top:4.271rem}
+#pSide .pill{height:2.812rem;border-radius:104.062rem;background:#eee;padding:0 1.667rem;display:inline-flex;align-items:center}
+#pSide .cred{margin-top:3.542rem;display:grid;grid-template-columns:auto 1fr;gap:0.417rem 1.875rem;font-size:1.250rem;line-height:1.4;color:#555;max-width:40rem}
+#pSide .cred b{font-weight:500;color:#000}
+#pMedia{display:flex;flex-direction:column;gap:5.938rem}
+#pMedia figure{margin:0}
+#pMedia img,#pMedia video{display:block;width:100%;height:auto;border:1px solid #e3e3e3;background:#f4f4f4}
+#pMedia figcaption{font-size:1.146rem;color:#777;margin-top:0.938rem}
+#pMedia .row{display:grid;gap:1.042rem}
+#pMedia .c2{grid-template-columns:1fr 1fr}#pMedia .c3{grid-template-columns:1fr 1fr 1fr}#pMedia .c4{grid-template-columns:repeat(4,1fr)}
+#pMedia .tall{display:flex;justify-content:center}#pMedia .tall>*{width:min(100%,41.667rem)}
+#pMedia .hero img,#pMedia .hero video{border:0}
+#pMedia .rich{font-size:max(1.600rem,12px);line-height:1.4}
+#pMedia .rich p{margin:0 0 1.042rem;max-width:max(56rem,420px)}
+#pMedia .rich h3{font-size:max(3.000rem,20px);line-height:1.2;font-weight:400;letter-spacing:-.02em;margin:5.938rem 0 1.979rem}
+#pMedia .rich h5{font-size:max(2.200rem,16px);line-height:1.25;font-weight:400;letter-spacing:-.015em;margin:5.938rem 0 1.562rem}
+#pMedia .rich h6{font-size:max(1.250rem,11px);line-height:1.4;font-weight:500;color:#777;margin:0 0 1.042rem;max-width:56rem}
+#pMedia .rich>h3:first-child,#pMedia .rich>h5:first-child{margin-top:0}
+#pMedia .rich blockquote{margin:2.5rem 0;padding:0 0 0 1.667rem;border-left:2px solid #000;font-size:max(2.200rem,16px);line-height:1.3;max-width:56rem}
+#pMedia .rich figure{margin:4.167rem 0}
+#pMedia .rich figure>div{position:relative}
+#pMedia .rich iframe{display:block;width:100%;aspect-ratio:16/9;border:0;position:relative;z-index:1;background:transparent}
+#pMedia .rich .yt{background:#111;aspect-ratio:16/9;border:1px solid #e3e3e3}
+#pMedia .rich .yt iframe{position:absolute;inset:0;height:100%}
+#pMedia .yt-link{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:1rem;color:#fff;font-size:1.400rem;text-decoration:none}
+#pMedia .yt-link span{width:4.5rem;height:4.5rem;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:1.4rem}
+#pMedia .rich .pieces-grid,#pMedia .rich .reels-grid{display:grid;gap:1.042rem}
+#pMedia .rich .pieces-grid.c2{grid-template-columns:1fr 1fr}#pMedia .rich .pieces-grid.c3{grid-template-columns:1fr 1fr 1fr}
+#pMedia .rich .pieces-grid img,#pMedia .rich .pieces-grid video{align-self:start}
+#pMedia .rich .pieces-grid.c1v,#pMedia .rich .pieces-grid.c1t{display:flex;justify-content:center}
+#pMedia .rich .pieces-grid.c1v video{width:min(100%,41.667rem);aspect-ratio:9/16;background:#111}
+#pMedia .rich .pieces-grid.c1t img{width:min(100%,41.667rem)}
+#pMedia .rich .reels-grid{grid-template-columns:repeat(4,1fr)}
+#pMedia .rich .reels-grid video{aspect-ratio:9/16;object-fit:cover;background:#111}
+#pMedia .credits{margin-top:5.938rem;padding-top:1.979rem;border-top:1px solid #e3e3e3}
+#pMedia .credits h4{font-size:max(1.600rem,12px);font-weight:500;margin:0 0 1.979rem}
+#pMedia .credits dl{display:grid;grid-template-columns:repeat(3,1fr);gap:2.604rem 1.979rem;margin:0;font-size:max(1.250rem,11px);line-height:1.4}
+#pMedia .credits dt{font-weight:500;margin-bottom:.3rem}
+#pMedia .credits dd{margin:0;color:#555}
+#pSide .desc p a{color:inherit}
+#close{position:absolute;top:3.021rem;right:3.021rem;width:4.479rem;height:4.479rem;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font-size:1.562rem;z-index:3}
+#close:hover{transform:scale(.93)}
+#prog{position:absolute;left:3.021rem;bottom:3.021rem;width:2.500rem;height:2.500rem;z-index:3}
+@media (max-width:600px){
+ #panel{left:10px;right:10px;top:10px;bottom:10px}
+ #proj .side-peek{display:none}
+ #pGrid{grid-template-columns:1fr;padding:30px 20px 70px;row-gap:34px}
+ #pSide{position:static;padding-right:50px}
+ #pSide h1{font-size:32px}
+ #pMedia .rich{font-size:15px}
+ #pMedia .rich h3{font-size:26px;margin-top:48px}
+ #pMedia .rich h5{font-size:20px;margin-top:40px}
+ #pMedia .rich .pieces-grid.c2,#pMedia .rich .pieces-grid.c3{grid-template-columns:1fr}
+ #pMedia .rich .reels-grid{grid-template-columns:1fr 1fr}
+ #pMedia .credits dl{grid-template-columns:1fr 1fr;font-size:13px}
+ #close{top:18px;right:18px}
+ #prog{left:18px;bottom:18px}
+}
+</style>
+<div id="proj" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+ <a class="side-peek prev" id="pPrev" aria-label="Previous project"></a>
+ <a class="side-peek next" id="pNext" aria-label="Next project"></a>
+ <div id="panel">
+  <button id="close" aria-label="Close">✕</button>
+  <svg id="prog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#ddd" stroke-width="2"/><circle id="progArc" cx="12" cy="12" r="10.5" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="66" stroke-dashoffset="66" transform="rotate(-90 12 12)"/></svg>
+  <div id="pScroll"><div id="pGrid"><div id="pSide"></div><div id="pMedia"></div></div></div>
  </div>
- <div class="w-nav-overlay" id="overlay"><nav role="navigation" class="nav-menu" id="navMenu"><a href="index.html" class="nav-link">Home</a><a href="index.html#work" class="nav-link">Projects</a><a href="index.html#about" class="nav-link">About</a><a href="index.html#contact" class="nav-link">Contact</a></nav></div>
 </div>
 
-
-<div class="flex-hero"><div class="block-hero"><h1 class="heading-hero" id="hH">Independent design studio for brands and agency teams.</h1><p class="paragraph-large" id="hP">Based in Brazil. Working internationally.</p><div class="w-layout-grid grid-links" id="hL"><a href="#Project" class="link w-inline-block"><div class="circle"></div><div class="text-link">Our projects<br></div></a></div></div></div>
-<div class="transformed-hero" id="tHero"><div class="section-hero" id="sHero"><div class="w-layout-grid grid-hero" id="gHero"><div class="w-layout-grid grid-hero---row-1"><img src="img/jz/ug-0725.jpg" loading="eager" alt="" class="image-hero"><img src="img/jz/uniq-launch.jpg" loading="eager" alt="" class="image-hero"><img src="img/jz/uniq-moon.jpg" loading="eager" alt="" class="image-hero"></div><div class="w-layout-grid grid-hero---row-2"><img src="img/jz/ug-0723-1.jpg" loading="eager" alt="" class="image-hero"><img src="img/jz/wa-0707.jpg" loading="eager" alt="" class="image-hero"><img src="img/jz/gb-0713.jpg" loading="eager" alt="" class="image-hero"></div><div class="w-layout-grid grid-hero---row-3"><img src="img/jz/sem-titulo.jpg" loading="eager" alt="" class="image-hero"><img src="img/jz/unimed-thumb.jpg" loading="eager" alt="" class="image-hero"><img src="img/jz/oque-03.jpg" loading="eager" alt="" class="image-hero"></div><div class="w-layout-grid grid-hero---row-4"><img src="img/jz/ug-0723-0.jpg" loading="eager" alt="" class="image-hero"><img src="img/jz/wa-0714.jpg" loading="eager" alt="" class="image-hero"><img src="img/jz/uniq-01.jpg" loading="eager" alt="" class="image-hero"></div></div></div></div>
-<div class="section"><div class="content"><div data-view="50" class="welcome"><h2 class="heading-welcome">Gabriel Vilela works across <span class="text-span---accent-1">brand identity</span>, <span class="text-span---accent-2">art direction</span> and <span class="text-span---accent-3">design</span>. We partner directly with companies and join agency workflows with senior creative support, from early concepts through final rollout.</h2></div></div></div>
-<div class="section"><div class="content"><div id="Project" class="collection-list-wrapper w-dyn-list"><div role="list" class="collection-list w-dyn-items"><div data-view="50" role="listitem" class="collection-item w-dyn-item"><a href="unimed-fim-de-ano.html" class="link-block-image-project w-inline-block"><div class="block-image-project"><img src="img/jz/unimed-fimdeano-v2.jpg" alt="UNIMED Goiânia — Year-End" class="image-project"><video class="cover-video" data-src="vid/cover/fimdeano.mp4" poster="vid/cover/fimdeano.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div></a><div class="block-text-project"><div class="project-info">Year-End Campaign &amp; Film</div><a href="unimed-fim-de-ano.html" class="link-heading-project w-inline-block"><h3 class="heading-project">UNIMED Goiânia — Year-End</h3></a><p class="project-summary">Working with ZF Comunicação and Ação Filmes, I led the art direction for Unimed Goiânia’s year-end campaign: a 60-second film that premiered regionally during a Fantástico commercial break on TV Globo, plus a 30-second cut and Reels variations. The work covered color grading, set design and wardrobe approval.</p><div class="link-project"><a href="unimed-fim-de-ano.html" class="link w-inline-block"><div class="circle"></div><div class="text-link">View case<br></div></a></div></div></div><div data-view="50" role="listitem" class="collection-item w-dyn-item"><a href="unimed-araguaia.html" class="link-block-image-project w-inline-block"><div class="block-image-project"><img src="img/jz/unimed-hero.jpg" alt="UNIMED Goiânia" class="image-project"><video class="cover-video" data-src="vid/cover/araguaia.mp4" poster="vid/cover/araguaia.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div></a><div class="block-text-project"><div class="project-info">Campaign Design &amp; Brand Experience</div><a href="unimed-araguaia.html" class="link-heading-project w-inline-block"><h3 class="heading-project">UNIMED Goiânia</h3></a><p class="project-summary">Working with ZF Comunicação, we developed two visual campaign systems for Unimed Goiânia across three Araguaia seasons, extending the work across broadcast, social, motion, merchandise and on-site brand experiences.</p><div class="link-project"><a href="unimed-araguaia.html" class="link w-inline-block"><div class="circle"></div><div class="text-link">View case<br></div></a></div></div></div><div data-view="50" role="listitem" class="collection-item w-dyn-item"><a href="gama.html" class="link-block-image-project w-inline-block"><div class="block-image-project"><img src="img/jz/gama-grid.jpg" alt="GA.MA Italy" class="image-project"><video class="cover-video" data-src="vid/cover/gama.mp4" poster="vid/cover/gama.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div></a><div class="block-text-project"><div class="project-info">Ongoing content design for GA.MA in Brazil</div><a href="gama.html" class="link-heading-project w-inline-block"><h3 class="heading-project">GA.MA Italy</h3></a><p class="project-summary">Working with Wigoo, we joined the GA.MA account as a creative production partner, supporting the brand’s ongoing social content across GA.MA Italy, GA.MA Professional and GA.MA Barber.</p><div class="link-project"><a href="gama.html" class="link w-inline-block"><div class="circle"></div><div class="text-link">View case<br></div></a></div></div></div><div data-view="50" role="listitem" class="collection-item w-dyn-item"><a href="saneago.html" class="link-block-image-project w-inline-block"><div class="block-image-project"><img src="img/san-cover-v2.jpg" alt="Saneago — Nosso Estado Bem Tratado" class="image-project"></div></a><div class="block-text-project"><div class="project-info">Campaign Concept &amp; Art Direction</div><a href="saneago.html" class="link-heading-project w-inline-block"><h3 class="heading-project">Saneago — Nosso Estado Bem Tratado</h3></a><p class="project-summary">An accountability campaign for Saneago, Goiás State’s sanitation company, and the Government of Goiás, across press, out-of-home, LED panels, film, YouTube and social.</p><div class="link-project"><a href="saneago.html" class="link w-inline-block"><div class="circle"></div><div class="text-link">View case<br></div></a></div></div></div></div></div></div></div>
-<div class="section"><div class="content"><div class="block-heading"><h2 data-view="50" class="heading">What we do</h2></div><div class="w-layout-grid grid-services">
-<div data-view="150" class="services"><div class="icon-services-bg"><svg fill="none" height="26" viewBox="0 0 26 26" width="26" class="icon-services" xmlns="http://www.w3.org/2000/svg"><g fill="#151414"><path d="m13.0004 2.1662h-.0108c-5.99085 0-10.83335 4.8425-10.83335 10.8333 0 5.98 4.8425 10.8334 10.83335 10.8225 5.98-.0108 10.8333-4.8533 10.8225-10.8441 0-5.99087-4.8534-10.83337-10.8334-10.83337zm0 19.5-.0108-.0011c-4.78835-.0108-8.66668-3.8892-8.66668-8.6775 0-4.78832 3.87833-8.66665 8.66668-8.66665 4.7775 0 8.6666 3.87833 8.6558 8.66665 0 4.7775-3.8892 8.6667-8.6667 8.6667h-.001z"/><path d="m16.9871 9.01371-.0108-.01083c-.3142-.33584-.78-.44417-1.1917-.27084l-4.5608 1.84166v-.0108c-.2817.1083-.4875.3141-.6067.585l-1.89583 4.615h-.01083c-.14083.3683-.065.78.195 1.0833h.05417l-.01084-.0108c.17334.2491.44417.4116.7475.455.14084 0 .27084-.0325.41163-.0867l4.5609-1.8417h-.0109c.2709-.1191.4767-.325.5959-.5958l1.8958-4.615h-.0011c.1734-.41166.0759-.88832-.2275-1.19166zm-5.2867 5.29749.7692-1.885 1.8308-.7367-.7691 1.885z"/></g></svg></div><h4>Brand Strategy</h4><p class="paragraph">Positioning, brand architecture and strategic direction that give creative decisions a clear foundation.</p></div>
-<div data-view="250" class="services"><div class="icon-services-bg accent-2"><svg fill="none" height="26" viewBox="0 0 26 26" width="26" class="icon-services" xmlns="http://www.w3.org/2000/svg"><g fill="#151414"><path d="m21.1689 5.50293c-2.1992-2.18833-5.1784-3.39083-8.2659-3.3475-5.99082-.02167-10.85498 4.82083-10.86582 10.80087-.02166 5.98 4.82084 10.8441 10.80082 10.855 1.2675.0108 2.3942-.8234 2.73-2.0584v-.0108c.2058-.8775-.0217-1.8092-.6283-2.47l-.0109-.0108c-.2058-.2275-.1841-.5742.0434-.7692.0866-.0867.2166-.1408.3466-.1408h1.7875l-.0108-.0109c3.4883.0109 6.3917-2.665 6.6734-6.1425h-.0109c.0759-2.53497-.8883-4.98331-2.665-6.78164zm-3.9651 10.74667h-1.7875c-1.495-.0108-2.7083 1.1917-2.7191 2.6758-.0109.6609.2383 1.3109.6825 1.8092.13.13.1841.3358.1191.5308-.0541.2275-.3033.3684-.6391.39-4.78835-.065-8.62335-3.9975-8.55835-8.7858 0-.3683.02167-.7367.07583-1.0942h-.01083c.62833-4.23581 4.225-7.3883 8.49335-7.47497h.0866v-.01083c2.47-.0325 4.8534.93166 6.5976 2.68666 1.365 1.365 2.1016 3.22834 2.0475 5.15664v-.0108c-.2384 2.2858-2.1667 4.0408-4.4634 4.0625z"/><path d="m13 5.41797c-.431 0-.8443.1712-1.149.47595-.3048.30475-.476.71807-.476 1.14905s.1712.8443.476 1.14905c.3047.30475.718.47595 1.149.47595s.8443-.1712 1.149-.47595c.3048-.30475.476-.71807.476-1.14905s-.1712-.8443-.476-1.14905c-.3047-.30475-.718-.47595-1.149-.47595z"/><path d="m16.5211 7.79987h-.0108c-.78.44416-1.0508 1.44083-.5958 2.21003.4441.7691 1.4408 1.04 2.21.585.7691-.455 1.04-1.4517.585-2.22087l-.0109-.01083c-.455-.78-1.4516-1.05083-2.2208-.60667-.0108 0-.0108 0-.0108 0z"/><path d="m9.47905 7.79923c-.78-.455-1.77667-.18416-2.22083.59584-.455.76916-.18417 1.76583.59583 2.21003.76917.4441 1.76583.1733 2.20995-.5959v-.0108c.4442-.78.1734-1.77667-.59578-2.22083-.01084-.01084-.01084-.01084-.01084-.01084z"/><path d="m6.67285 12.1978v-.0108c-.7475.4983-.9425 1.5058-.44417 2.2533.49833.7367 1.50583.9317 2.25333.4333.73667-.5091.93167-1.5166.43334-2.2641-.01084-.0109-.01084-.0109-.01084-.0109-.49833-.7475-1.50583-.9425-2.2425-.4441-.01083 0-.01083 0-.02166 0z"/></g></svg></div><h4>Design &amp; Art Direction</h4><p class="paragraph">Brand identities, campaigns, editorial, digital and visual systems developed from concept through rollout.</p></div>
-<div data-view="350" class="services"><div class="icon-services-bg accent-3"><svg fill="none" height="26" viewBox="0 0 26 26" width="26" class="icon-services" xmlns="http://www.w3.org/2000/svg"><g fill="#151414"><path d="m13.0004 2.1662h-.0108c-5.99085 0-10.83335 4.8425-10.83335 10.8333 0 5.98 4.8425 10.8334 10.83335 10.8225 5.98-.0108 10.8333-4.8533 10.8225-10.8441 0-5.99087-4.8534-10.83337-10.8334-10.83337zm0 19.5-.0108-.0011c-4.78835-.0108-8.66668-3.8892-8.66668-8.6775 0-4.78832 3.87833-8.66665 8.66668-8.66665 4.7775 0 8.6666 3.87833 8.6558 8.66665 0 4.7775-3.8892 8.6667-8.6667 8.6667h-.001z"/><path d="m16.9871 9.01371-.0108-.01083c-.3142-.33584-.78-.44417-1.1917-.27084l-4.5608 1.84166v-.0108c-.2817.1083-.4875.3141-.6067.585l-1.89583 4.615h-.01083c-.14083.3683-.065.78.195 1.0833h.05417l-.01084-.0108c.17334.2491.44417.4116.7475.455.14084 0 .27084-.0325.41163-.0867l4.5609-1.8417h-.0109c.2709-.1191.4767-.325.5959-.5958l1.8958-4.615h-.0011c.1734-.41166.0759-.88832-.2275-1.19166zm-5.2867 5.29749.7692-1.885 1.8308-.7367-.7691 1.885z"/></g></svg></div><h4>Collaboration</h4><p class="paragraph">We join existing teams for pitches, campaigns, branding projects and creative production, adapting to the tools, pace and workflow already in place.</p></div>
-</div></div></div>
-<div class="section-banner">
- <div class="w-layout-grid grid-banner" id="gridBanner">
-  <div class="block-banner-text"><h2 class="heading-banner">Ready to start working on your next project?</h2><a href="index.html#contact" class="button w-button">Get in touch!</a></div>
-  <div class="block-banner-image"><div class="w-layout-grid grid-banner-image">
-   <div class="w-layout-grid grid-banner---row-1"><img src="img/jz/jz-b1.jpg" alt="" class="image-banner"><img src="img/jz/jz-b2.jpg" alt="" class="image-banner"><img src="img/jz/jz-b3.jpg" alt="" class="image-banner"></div>
-   <div class="w-layout-grid grid-banner---row-2"><img src="img/jz/jz-b4.jpg" alt="" class="image-banner"><img src="img/jz/jz-b5.jpg" alt="" class="image-banner"><img src="img/jz/jz-b6.jpg" alt="" class="image-banner"></div>
-   <div class="w-layout-grid grid-banner---row-3"><img src="img/jz/jz-b7.jpg" alt="" class="image-banner"><img src="img/jz/jz-b8.jpg" alt="" class="image-banner"><img src="img/jz/jz-b9.jpg" alt="" class="image-banner"></div>
-  </div></div>
- </div>
-</div>
-<div class="section-footer"><div class="footer"><a href="index.html" class="link-footer">Made by Gabriel Vilela</a></div></div>
-
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-/* Reproduces the page's interactions:
-   - "View" fades: opacity 0 -> 1 and 25px -> 0 over 800ms (outQuad) after 50/150/250/350ms, when scrolled into view.
-   - Banner view: rows rotateX(-15deg)+opacity 0 -> 0deg+1 at 100/200/300ms, heading and button -65px -> 0 at 400/500ms, 1000ms outQuad.
-   - Banner scroll: rows move from -6/15/-19vw to 15/-19/6vw across the banner's pass through the viewport (inOutSine, smoothing 97).
-   - Menu button hover: label moves 16px, circle scales to .27 and turns #9edef9, icon fades (400ms outQuad).
-   - Menu open: icon rotates 90deg, label fades, label block moves 20px; menu slides down (400ms ease-in-out-circ). */
-(()=>{
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const outQuad=t=>t*(2-t), inOutSine=t=>-(Math.cos(Math.PI*t)-1)/2;
-const tween=(dur,delay,fn,ease=outQuad)=>{if(reduce){fn(1);return}const t0=performance.now()+delay;const step=now=>{const k=Math.min(1,Math.max(0,(now-t0)/dur));fn(ease(k));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
-const lerp=(a,b,k)=>a+(b-a)*k;
+{
+/* ---------- content ---------- */
+const P=[
+{id:'year-end',title:'UNIMED Goiânia — Year-End',cover:'img/cover/year-end.jpg',video:'vid/cover/year-end-loop.mp4',
+ text:['Working with ZF Comunicação and Ação Filmes, I led the art direction for Unimed Goiânia’s year-end campaign: a 60-second film that premiered regionally during a Fantástico commercial break on TV Globo, plus a 30-second cut and Reels variations.','The work covered color grading, set design and wardrobe approval. The concept carried into three 9×3 m billboards.'],
+ tags:['ZF Comunicação','2026'],
+ cred:[['Client','Unimed Goiânia'],['Agency','ZF Comunicação'],['Production','Ação Filmes'],['Director','João Menino'],['Art Direction','Gabriel Vilela']],
+ media:[['v','vid/film-60.mp4','vid/film-poster.jpg','Film · 60 seconds'],['i','img/fda/outdoor-institucional.jpg','Institutional billboard · 9×3 m'],['i','img/fda/outdoor-cuidar-mais.jpg','Cuidar Mais plan · 9×3 m'],['i','img/fda/outdoor-aurum.jpg','Aurum plan · 9×3 m'],['v','vid/film-30.mp4','vid/film-30-poster.jpg','Cuidar Mais plan · 30 seconds'],['row4v',['vid/reel-aurum-avo','vid/reel-cm-familia','vid/reel-cm-pai-avo','vid/reel-aurum-pai'],'Reels · Aurum and Cuidar Mais plans']]},
+{id:'araguaia',title:'UNIMED Goiânia — Araguaia Season',cover:'img/cover/araguaia.jpg',video:'vid/cover/araguaia-loop.mp4',
+ text:['Working alongside ZF Comunicação, I developed the visual direction, art direction and design rollout for Unimed Goiânia’s Araguaia Season campaigns in Goiás.','From 2024 to 2026: two campaign systems, used across three consecutive seasons, across broadcast, social, motion, merchandise and on-site brand experiences.'],
+ tags:['ZF Comunicação','2024–2026'],
+ cred:[['Brand','Unimed Goiânia'],['Lead Agency','ZF Comunicação'],['Campaign Design Partner','Gabriel Vilela']],
+ media:[['v','vid/ara2-aftermovie.mp4','vid/ara2-aftermovie-poster.jpg','Araguaia Season 2026 · aftermovie'],['i','img/ara1-panorama.jpg','2024 · illustrated world'],['i','img/ara1-b1.jpg'],['i','img/ara1-b2.jpg'],['i','img/ara1-b3.jpg'],['row2',['img/ara-bag.jpg','img/ara-hat.jpg','img/ara-cups.jpg','img/ara-frames.jpg','img/ara-canvas.jpg','img/ara-book.jpg'],'2024 · applications'],['tv','vid/ara1-videocase.mp4','vid/ara1-videocase.jpg','2024 · video case'],['v','vid/ara1-onsite.mp4','vid/ara1-onsite.jpg','On site at the Araguaia'],['i','img/jz/unimed-thumb.jpg','2026 · Araguaia belongs to those who care.'],['i','img/ara2-kv.jpg'],['row3',['img/jz/ug-0723-1.jpg','img/jz/ug-0723-0.jpg','img/jz/ug-0725.jpg'],'2026 · social'],['i','img/ara2-stickers.jpg'],['loop','vid/ara2-videowall.mp4','vid/ara2-videowall.jpg','Videowall'],['i','img/jz/unimed-hero.jpg','2026 · applications'],['loop','vid/ara2-loop.mp4','vid/ara2-loop.jpg'],['row2',['img/ara2-bagfront.jpg','img/ara2-bagverso.jpg','img/ara2-bags.jpg','img/ara2-lanyard.jpg'],'Bags and waterproof phone case']]},
+{id:'gama',title:'GA.MA Italy',cover:'img/cover/gama-moon.jpg',
+ text:['Ongoing content design for GA.MA in Brazil. Working with Wigoo, I joined the GA.MA account as a creative production partner, supporting the brand’s ongoing social content across GA.MA Italy, GA.MA Professional and GA.MA Barber.'],
+ tags:['Wigoo','Social content'],
+ cred:[['Client','GA.MA Italy'],['Agency','Wigoo'],['Creative Production Partner','Gabriel Vilela']],
+ media:[['i','img/gama/jz-hero.jpg'],['row3v',['vid/gama/zero','vid/gama/stranger','vid/gama/saojoao'],'Motion for social'],['i','img/gama/jz-post.jpg','GA.MA Italy'],['i','img/gama/jz-brb.jpg','GA.MA Barber'],['i','img/gama/jz-pro.jpg','GA.MA Professional'],['loop','vid/gama/pano-gbs.mp4','vid/gama/pano-gbs.jpg'],['loop','vid/gama/pano-passado.mp4','vid/gama/pano-passado.jpg']]},
+{id:'saneago',title:'Saneago',cover:'img/cover/saneago.jpg',
+ text:['“Nosso estado bem tratado”, an accountability campaign for Saneago, Goiás State’s sanitation company, and the Government of Goiás.','“Bem tratado” means both well cared for and properly treated, like water. The map of Goiás opens onto the plants behind every glass of clean water, next to the people they serve.'],
+ tags:['Concept','2023'],
+ cred:[['Client','Saneago and Government of Goiás'],['Concept & Art Direction','Gabriel Vilela']],
+ media:[['loop','vid/san-led-open.mp4','vid/san-led-open.jpg'],['i','img/san/concept-map.jpg'],['i','img/san/outdoor-870mil.jpg','Billboard'],['i','img/san/outdoor-2-8bi.jpg','Billboard'],['i','img/san/outdoor-318mil.jpg','Billboard'],['i','img/san/outdoor-99bi-obras.jpg','Billboard'],['i','img/san/outdoor-99bi-maquinarios.jpg','Billboard'],['row3',['img/san/busdoor-870mil.jpg','img/san/busdoor-2-8bi.jpg','img/san/busdoor-99bi.jpg'],'Busdoor'],['ti','img/san/anuncio-o-popular.jpg','Full-page ad · O Popular'],['v','vid/san-film.mp4','vid/san-film-poster.jpg','Film · 60 seconds'],['i','img/san/carrossel-1.jpg'],['i','img/san/carrossel-2.jpg','Carousel posts'],['row2',['img/san/banner-tela1.jpg','img/san/banner-tela2.jpg','img/san/banner-tela3.jpg','img/san/banner-tela4.jpg'],'Programmatic media banner'],['loop','vid/san-led-2bi.mp4','','LED panel'],['loop','vid/san-led-aparecida.mp4','','LED panel · Aparecida de Goiânia version']]},
+{id:'setembro-verde',title:'Setembro Verde',cover:'img/cover/setembro-verde.jpg',
+ text:['An organ donation awareness campaign for Green September, with the State of Goiás.','Flowers grow from a family’s hands, because one conversation at home can multiply lives.'],
+ tags:['ZF Comunicação','2026'],cred:[['Client','Unimed Goiânia'],['Agency','ZF Comunicação'],['Art Direction','Gabriel Vilela']],
+ media:[['i','img/sv-hero.jpg','Key visual'],['i','img/sv-banner.jpg','Banner'],['i','img/sv-carousel.jpg','Carousel'],['ti','img/sv-post.jpg','Social post']]},
+{id:'institucional',title:'Care for Everyone',cover:'img/cover/institucional-v2.jpg',
+ text:['An institutional campaign for Unimed Goiânia.','One concept built to last all year: interchangeable portraits and service highlights around “everything to care for everyone”.'],
+ tags:['Unimed Goiânia'],cred:[['Client','Unimed Goiânia']],
+ media:[['i','img/inst-hero.jpg','Key visual'],['i','img/inst-data.jpg','Key visual · data version'],['row2',['img/inst-ooh.jpg','img/inst-phone.jpg'],'Billboard and social media · mockups']]},
+{id:'lacos-juninos',title:'Laços Juninos',cover:'img/cover/lacos-juninos.jpg',
+ text:['Invitation and event identity for a June festival with the elderly residents of a care home, on Instituto Unimed Goiânia’s fourth anniversary.','A felt-and-thread world seen through an open window: the warmth of a festa junina, for people who grew up with it.'],
+ tags:['Instituto Unimed','2026'],cred:[['Client','Instituto Unimed Goiânia'],['Art Direction','Gabriel Vilela']],
+ media:[['row2',['img/lj-std.jpg','img/lj-email.jpg'],'Save the date and email invitation']]},
+{id:'rio-verde',title:'Rio Verde',cover:'img/cover/rio-verde.jpg',
+ text:['A public tender pitch for the city of Rio Verde, Goiás.','A shipping container becomes the frame and a customs stamp the logo: “Our work is local. The impact is global.”'],
+ tags:['Pitch'],cred:[['Client','Rio Verde City Hall'],['Type','Public tender pitch']],
+ media:[['i','img/rv-hero.jpg','Key visual'],['row2',['img/rv-ooh.jpg','img/rv-totem.jpg'],'Billboard and indoor totem · mockups'],['i','img/rv-print.jpg','Print · mockup']]}
+];
+const N=P.length;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* view fades */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const el=e.target,d=+el.dataset.view;
- tween(800,d,k=>{el.style.opacity=k;el.style.transform=`translate3d(0,${lerp(25,0,k)}px,0)`})}),{threshold:0});
-document.querySelectorAll('[data-view]').forEach(el=>io.observe(el));
+/* ---------- full index ---------- */
+$('#idx').innerHTML=P.map(p=>`<a href="#${p.id}" data-c="${p.cover}">${esc(p.title)}</a>`).join(' <span class="dot">·</span> ');
+const peek=$('#peek'),peekImg=peek.querySelector('img');
+$('#idx').addEventListener('pointerover',e=>{const a=e.target.closest('a');if(a){peekImg.src=a.dataset.c;peek.classList.add('on')}});
+$('#idx').addEventListener('pointerout',e=>{if(e.target.closest('a'))peek.classList.remove('on')});
+addEventListener('pointermove',e=>{if(peek.classList.contains('on'))peek.style.left=e.clientX+'px',peek.style.top=e.clientY+'px'});
 
-/* banner */
-const gb=document.getElementById('gridBanner');
-const rows=[1,2,3].map(i=>gb.querySelector('.grid-banner---row-'+i));
-const head=gb.querySelector('.heading-banner'),btn=gb.querySelector('.button');
-const rot=[-15,-15,-15];let ty=[-6,15,-19],tyT=[-6,15,-19];
-const paint=()=>rows.forEach((r,i)=>r.style.transform=`translate3d(0,${ty[i]}vw,0) rotateX(${rot[i]}deg)`);
-rows.forEach(r=>r.style.opacity=0);[head,btn].forEach(e=>{e.style.opacity=0;e.style.transform='translate3d(-65px,0,0)'});paint();
-const bio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;bio.unobserve(gb);
- rows.forEach((r,i)=>tween(1000,100*(i+1),k=>{rot[i]=lerp(-15,0,k);r.style.opacity=k;paint()}));
- [[head,400],[btn,500]].forEach(([el,d])=>tween(1000,d,k=>{el.style.opacity=k;el.style.transform=`translate3d(${lerp(-65,0,k)}px,0,0)`}))}),{threshold:0});
-bio.observe(gb);
-const A=[-6,15,-19],B=[15,-19,6];
-const target=()=>{const r=gb.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight+r.height)));const e=inOutSine(p);tyT=A.map((a,i)=>lerp(a,B[i],e))};
-const loop=()=>{target();ty=ty.map((v,i)=>reduce?tyT[i]:v+(tyT[i]-v)*0.03);paint();requestAnimationFrame(loop)};
-target();ty=tyT.slice();loop();
+/* ---------- project panel ---------- */
+const CASES={"year-end": {"meta": ["2026", "Art Director", "ZF Comunicação"], "metaK": ["Year", "Role", "Company"], "intro": ["Unimed Goiânia’s year-end campaign is built on one line: “Cuidar é um verdadeiro presente” — caring is a true gift. A family Christmas at home, signed off with that line written in light."], "hero": "<img src=\"img/jz/unimed-fimdeano.jpg\" alt=\"UNIMED Goiânia — Year-End\">", "body": "<h3>The film<\/h3><p>The 60-second film premiered regionally during a Fantástico commercial break on TV Globo.<\/p><p>I led the art direction for the film, working with ZF Comunicação, the production company Ação Filmes and director João Menino.<\/p><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-video\"><div><video src=\"vid/film-60.mp4\" poster=\"vid/film-poster.jpg\" controls playsinline preload=\"metadata\"><\/video><\/div><figcaption>Film · 60 seconds<\/figcaption><\/figure><h3>Art direction<\/h3><p>The art direction covered colour grading, set design and wardrobe approval.<\/p><h3>Out-of-home<\/h3><p>The concept carried into three 9×3 m billboards: one institutional piece and two for the Cuidar Mais and Aurum plans.<\/p><p>The same light, setting and family hold the series together while each piece serves a different objective.<\/p><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/fda/outdoor-institucional.jpg\" loading=\"lazy\"><\/div><figcaption>Institutional billboard · 9×3 m<\/figcaption><\/figure><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/fda/outdoor-cuidar-mais.jpg\" loading=\"lazy\"><\/div><figcaption>Cuidar Mais plan · 9×3 m<\/figcaption><\/figure><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/fda/outdoor-aurum.jpg\" loading=\"lazy\"><\/div><figcaption>Aurum plan · 9×3 m<\/figcaption><\/figure><h3>30-second film and Reels<\/h3><p>A 30-second film for the Cuidar Mais plan and Reels with offers for the Aurum and Cuidar Mais plans extended the campaign to TV and social.<\/p><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-video\"><div><video src=\"vid/film-30.mp4\" poster=\"vid/film-30-poster.jpg\" controls playsinline preload=\"metadata\"><\/video><\/div><figcaption>Cuidar Mais plan · 30 seconds<\/figcaption><\/figure><figure class=\"w-richtext-align-fullwidth reels-figure\"><div class=\"reels-grid\"><video src=\"vid/reel-aurum-avo.mp4\" poster=\"vid/reel-aurum-avo.jpg\" controls playsinline preload=\"metadata\"><\/video><video src=\"vid/reel-cm-familia.mp4\" poster=\"vid/reel-cm-familia.jpg\" controls playsinline preload=\"metadata\"><\/video><video src=\"vid/reel-cm-pai-avo.mp4\" poster=\"vid/reel-cm-pai-avo.jpg\" controls playsinline preload=\"metadata\"><\/video><video src=\"vid/reel-aurum-pai.mp4\" poster=\"vid/reel-aurum-pai.jpg\" controls playsinline preload=\"metadata\"><\/video><\/div><figcaption>Reels · Aurum and Cuidar Mais plans<\/figcaption><\/figure>", "cred": [["Client", "Unimed Goiânia"], ["Agency", "ZF Comunicação"], ["Production", "Ação Filmes"], ["Director", "João Menino"], ["Art Direction", "Gabriel Vilela"], ["Scope", "Art Direction<br>Colour Grading<br>Set Design<br>Wardrobe Approval<br>Film<br>Out-of-Home<br>Social Media"]], "credHead": true}, "araguaia": {"meta": ["2024-2026", "Campaign Design Partner", "ZF"], "metaK": ["Year", "Role", "Company"], "intro": ["Unimed Goiânia is one of Goiás - Brazil, most established healthcare brands.", "In 2024, the cooperative reported more than 400,000 members and was named Goiânia’s most remembered health plan brand for the 32nd consecutive year in the Pop List survey.", "Working alongside ZF Comunicação, I developed the visual direction, art direction and design rollout for Unimed Goiânia’s Araguaia Season campaigns in Goiás."], "hero": "<img src=\"img/jz/unimed-hero.jpg\" alt=\"UNIMED Goiânia\">", "body": "<figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-video\"><div><video src=\"vid/ara2-aftermovie.mp4\" poster=\"vid/ara2-aftermovie-poster.jpg\" controls playsinline preload=\"metadata\"><\/video><\/div><figcaption>Araguaia Season 2026 · aftermovie<\/figcaption><\/figure><p>Thousands of people travel to the Araguaia to spend time with family and friends, camp, fish, go boating and enjoy the river beaches. For many, it is more than a holiday destination. It is part of a tradition that returns every year.<\/p><blockquote>A 2025 state tourism survey found that 90% considered the Araguaia their first choice for the July holidays.<\/blockquote><h3>The assignment<\/h3><h6>2024<\/h6><p>The first campaign connected three things already present in the Araguaia season: Enjoying the river. Taking care of your health. Respecting the environment.<\/p><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/ara1-panorama.jpg\" loading=\"lazy\"><\/div><\/figure><p>Brazilian wildlife, vegetation, tropical fruits and references to the river became the foundation of a colorful illustrated world created for the season.<\/p><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/ara1-b1.jpg\" loading=\"lazy\"><\/div><\/figure><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/ara1-b2.jpg\" loading=\"lazy\"><\/div><\/figure><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/ara1-b3.jpg\" loading=\"lazy\"><\/div><\/figure><p>Instead of depending on one fixed composition, the campaign used a flexible set of animals, plants, characters, textures and graphic elements.<\/p><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/ara-hero.jpg\" loading=\"lazy\"><\/div><\/figure><figure class=\"w-richtext-align-fullwidth pieces-figure\"><div class=\"pieces-grid c2\"><img alt=\"\" src=\"img/ara-bag.jpg\" loading=\"lazy\"><img alt=\"\" src=\"img/ara-hat.jpg\" loading=\"lazy\"><img alt=\"\" src=\"img/ara-cups.jpg\" loading=\"lazy\"><img alt=\"\" src=\"img/ara-frames.jpg\" loading=\"lazy\"><img alt=\"\" src=\"img/ara-canvas.jpg\" loading=\"lazy\"><img alt=\"\" src=\"img/ara-book.jpg\" loading=\"lazy\"><\/div><\/figure><h5>Digital and motion<\/h5><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-video\"><div><iframe src=\"https://www.youtube.com/embed/8haqI8s9NCc?rel=0\" title=\"YouTube video\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen loading=\"lazy\"><\/iframe><\/div><\/figure><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-video\"><div><iframe src=\"https://www.youtube.com/embed/7GUQ4jOJjR4?rel=0\" title=\"YouTube video\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen loading=\"lazy\"><\/iframe><\/div><\/figure><p>For local television, we adapted the campaign’s characters, colors and graphic language into a commercial.<\/p><p>The same system also supported digital and motion content for Unimed’s channels, connecting footage from the Araguaia with the illustrated campaign world.<\/p><figure class=\"w-richtext-align-fullwidth pieces-figure\"><div class=\"pieces-grid c1v\"><video src=\"vid/ara1-videocase.mp4\" poster=\"vid/ara1-videocase.jpg\" controls playsinline preload=\"metadata\"><\/video><\/div><figcaption>Araguaia Season 2024 · video case<\/figcaption><\/figure><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-video\"><div><video src=\"vid/ara1-onsite.mp4\" poster=\"vid/ara1-onsite.jpg\" controls playsinline preload=\"metadata\"><\/video><\/div><figcaption>On site at the Araguaia<\/figcaption><\/figure><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-video\"><div><iframe src=\"https://www.youtube.com/embed/XOtGmSQJZZY?rel=0\" title=\"YouTube video\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen loading=\"lazy\"><\/iframe><\/div><\/figure><h6>The visual system originally developed for 2024 remained in use throughout the following season.<\/h6><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-video\"><div><iframe src=\"https://www.youtube.com/embed/JYLH-41U5mk?rel=0\" title=\"YouTube video\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen loading=\"lazy\"><\/iframe><\/div><\/figure><h3>2026<\/h3><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/jz/unimed-thumb.jpg\" loading=\"lazy\"><\/div><figcaption>Araguaia belongs to those who care.<\/figcaption><\/figure><h5>New season. New idea.<\/h5><p>The concept connects belonging with responsibility. Caring for the Araguaia means looking after the environment, the people around you and your own well-being.<\/p><p>We kept wildlife and vegetation as key references, but introduced a different approach to illustration and composition.<\/p><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/ara2-kv.jpg\" loading=\"lazy\"><\/div><\/figure><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-video\"><div><iframe src=\"https://www.youtube.com/embed/1dviT-425Gc?rel=0\" title=\"YouTube video\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen loading=\"lazy\"><\/iframe><\/div><\/figure><h5>A broader visual system<\/h5><p>Human figures and activities associated with the season became more prominent. The campaign kept some of the visual references established in the earlier work, while giving 2026 a clearly different identity.<\/p><figure class=\"w-richtext-align-fullwidth pieces-figure\"><div class=\"pieces-grid c3\"><img alt=\"\" src=\"img/jz/ug-0723-1.jpg\" loading=\"lazy\"><img alt=\"\" src=\"img/jz/ug-0723-0.jpg\" loading=\"lazy\"><img alt=\"\" src=\"img/jz/ug-0725.jpg\" loading=\"lazy\"><\/div><\/figure><p>Different key visuals focused on fishing, leisure, environmental preservation and personal care. The system could expand into large compositions or be reduced to individual characters, animals and graphic elements for smaller formats.<\/p><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/ara2-stickers.jpg\" loading=\"lazy\"><\/div><\/figure><h5>From a phone screen to the riverbank.<\/h5><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-video\"><div><video src=\"vid/ara2-videowall.mp4\" poster=\"vid/ara2-videowall.jpg\" muted loop autoplay playsinline preload=\"metadata\"><\/video><\/div><figcaption>Videowall<\/figcaption><\/figure><p>In 2026, the campaign expanded into posters, digital content, motion design, promotional structures, sunscreen stations, photo installations, backdrops, signage and environmental applications.<\/p><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/jz/unimed-hero.jpg\" loading=\"lazy\"><\/div><\/figure><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-video\"><div><video src=\"vid/ara2-loop.mp4\" poster=\"vid/ara2-loop.jpg\" muted loop autoplay playsinline preload=\"metadata\"><\/video><\/div><\/figure><p>It also appeared on bags, cups, hats, temporary tattoos, cup carriers and waterproof phone cases.<\/p><figure class=\"w-richtext-align-fullwidth pieces-figure\"><div class=\"pieces-grid c2\"><img alt=\"\" src=\"img/ara2-bagfront.jpg\" loading=\"lazy\"><img alt=\"\" src=\"img/ara2-bagverso.jpg\" loading=\"lazy\"><\/div><\/figure><figure class=\"w-richtext-align-fullwidth pieces-figure\"><div class=\"pieces-grid c2\"><img alt=\"\" src=\"img/ara2-bags.jpg\" loading=\"lazy\"><img alt=\"\" src=\"img/ara2-lanyard.jpg\" loading=\"lazy\"><\/div><\/figure><p>Some applications were designed for interaction. People could photograph them, wear them, carry them or use them throughout the season.<\/p><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-video\"><div><iframe src=\"https://www.youtube.com/embed/w6hvv1_Vj_0?rel=0\" title=\"YouTube video\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen loading=\"lazy\"><\/iframe><\/div><\/figure><h5>Working inside the agency workflow<\/h5><p>I joined the project as ZF Comunicação’s campaign design partner. ZF led planning, copywriting, media, production and client management.<\/p><p>My role covered visual concept development, art direction and design across digital, motion and physical applications.<\/p><p>I worked directly with ZF throughout the project, while the agency managed presentations, feedback and approvals with Unimed Goiânia.<\/p><p>Working within an established process meant getting up to speed on the account quickly and developing the visual side of the campaign across a wide range of applications.<\/p><h5>Three seasons later<\/h5><p>From 2024 to 2026, I developed two campaign systems with ZF Comunicação, used across three consecutive Araguaia seasons.<\/p><p>The same challenge every time. Make the campaign recognizable wherever people encountered it.<\/p>", "cred": [["Brand", "Unimed Goiânia"], ["Campaign", "Temporada Araguaia"], ["Lead Agency", "ZF Comunicação"], ["Campaign Design Partner", "Gabriel Vilela"], ["ZF Comunicação", "Planning<br>Copywriting<br>Media<br>Production<br>Client Management"], ["Gabriel Vilela", "Visual Concept Development<br>Art Direction<br>Graphic Design<br>Digital Design<br>Motion Design<br>Commercial Video for Broadcast<br>Activation Design<br>Campaign Rollout"]], "credHead": false}, "gama": {"meta": ["2026", "Creative Production Partner", "Wigoo"], "metaK": ["Year", "Role", "Company"], "intro": ["The work covered static social content and carousels across multiple product lines, launches, editorial themes and day-to-day communication. Our involvement ranged from design, art direction, and creative development, depending on the brief and the needs of the agency team."], "hero": "<img src=\"img/gama/jz-grid.jpg\" alt=\"GA.MA Italy\">", "body": "<h3>The assignment<\/h3><p>GA.MA’s Brazilian portfolio speaks to different audiences:<\/p><p><strong>GA.MA Italy channel<\/strong> is consumer-facing, moving between products, beauty, lifestyle and seasonal content. <strong>GA.MA Professional <\/strong>has a more specialized audience, where technology, performance and product attributes carry greater weight. <strong>GA.MA Barber <\/strong>operates within a distinct professional culture, with its own products, references and tone.<\/p><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/gama/jz-hero.jpg\" loading=\"lazy\"><\/div><figcaption>The ongoing collaboration supported a more cohesive digital presence for GA.MA.<\/figcaption><\/figure><h3>GA.MA Italy<\/h3><p>For the consumer-facing channel, we developed product communication alongside editorial, lifestyle and seasonal content.<\/p><p>The scope covered a wide range of products and subjects, allowing the visual language to shift according to the message while remaining familiar within the brand’s feed.<\/p><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/gama/jz-post.jpg\" loading=\"lazy\"><\/div><\/figure><h3>GA.MA Barber<\/h3><p>For GA.MA Barber, the content moved between product communication, technique and subjects connected to barber culture.<\/p><p>Machines, cutting references, professional routines and educational content formed part of a more specific editorial environment within the GA.MA portfolio.<\/p><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/gama/jz-carrossel.jpg\" loading=\"lazy\"><\/div><\/figure><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/gama/jz-brb.jpg\" loading=\"lazy\"><\/div><\/figure><h3>GA.MA Professional<\/h3><p>Content for GA.MA Professional placed greater emphasis on technology, performance and professional use.<\/p><p>The work included communication for products such as the iQ range and other professional tools, with a stronger focus on product detail, technical information and application.<\/p><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/gama/jz-pro.jpg\" loading=\"lazy\"><\/div><\/figure><h3>Working inside the agency workflow<\/h3><p>I worked as an extension of Wigoo’s creative operation.<\/p><blockquote>We adapted to the agency’s briefing, review and approval structure and stepped into design, art direction or creative roles according to what each demand required.<\/blockquote><p>This way of working has become a core part of how we collaborate with agencies: joining established teams with minimal friction, understanding the account quickly and adding creative capacity where it is needed.<\/p><h3>Ongoing production<\/h3><p>The project involved recurring production across different brands, products and communication needs.<\/p><p>That meant moving between short-term demands, product priorities and broader editorial themes while keeping the workflow consistent and the account moving.<\/p><p>The ongoing collaboration supported a more cohesive digital presence for GA.MA and stronger audience engagement across its content.<\/p>", "cred": [["Brand", "GA.MA Italy"], ["Brand portfolio", "GA.MA Italy<br>GA.MA Professional<br>GA.MA Barber"], ["Lead Agency", "Wigoo"], ["Creative Production Partner", "Gabriel Vilela"], ["Scope", "Design<br>Art Direction<br>Creative Development<br>Social Media Design<br>Static Content<br>Carousels"]], "credHead": true}, "saneago": {"meta": ["2023", "Concept &amp; Art Direction", "Saneago"], "metaK": ["Year", "Role", "Client"], "intro": ["“Nosso estado bem tratado” is an accountability campaign for Saneago, Goiás State’s sanitation company, and the Government of Goiás.", "The brief was to show the people of Goiás what the investment in water and sewage had become, in every region of the state."], "hero": "<video src=\"vid/san-led-open.mp4\" poster=\"vid/san-led-open.jpg\" muted loop autoplay playsinline aria-label=\"Saneago — Nosso Estado Bem Tratado\"><\/video>", "body": "<h3>The idea<\/h3><p>“Bem tratado” means both well cared for and properly treated, like water.<\/p><p>The map of Goiás opens onto the plants behind every glass of clean water, next to the people they serve.<\/p><blockquote>Every region of the state treated equally, working towards universal access to treated water and sewage collection. Goiás as a national reference in sanitation.<\/blockquote><h3>Out-of-home<\/h3><p>Each billboard pairs a person from Goiás with one number from the investment.<\/p><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/san/outdoor-318mil.jpg\" loading=\"lazy\"><\/div><figcaption>Billboard · +318 thousand people with running water<\/figcaption><\/figure><h3>Press<\/h3><figure class=\"w-richtext-align-fullwidth pieces-figure\"><div class=\"pieces-grid c1t\"><img alt=\"\" src=\"img/san/anuncio-o-popular.jpg\" loading=\"lazy\"><\/div><figcaption>Full-page ad · O Popular<\/figcaption><\/figure><h3>The film<\/h3><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-video\"><div><video src=\"vid/san-film.mp4\" poster=\"vid/san-film-poster.jpg\" controls playsinline preload=\"metadata\"><\/video><\/div><figcaption>Film · 60 seconds<\/figcaption><\/figure><h3>Digital<\/h3><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/san/carrossel-1.jpg\" loading=\"lazy\"><\/div><\/figure><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-image\"><div><img alt=\"\" src=\"img/san/carrossel-2.jpg\" loading=\"lazy\"><\/div><figcaption>Carousel posts<\/figcaption><\/figure><figure class=\"w-richtext-align-fullwidth pieces-figure\"><div class=\"pieces-grid c2\"><img alt=\"\" src=\"img/san/banner-tela1.jpg\" loading=\"lazy\"><img alt=\"\" src=\"img/san/banner-tela2.jpg\" loading=\"lazy\"><img alt=\"\" src=\"img/san/banner-tela3.jpg\" loading=\"lazy\"><img alt=\"\" src=\"img/san/banner-tela4.jpg\" loading=\"lazy\"><\/div><figcaption>Programmatic media banner · 4 screens<\/figcaption><\/figure><h3>LED panels<\/h3><p>The campaign was later extended to other municipalities in Goiás, with city versions such as “Aparecida muito bem tratada”.<\/p><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-video\"><div><video src=\"vid/san-led-2bi.mp4\" muted loop autoplay playsinline preload=\"metadata\"><\/video><\/div><figcaption>LED panel<\/figcaption><\/figure><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-video\"><div><video src=\"vid/san-led-aparecida.mp4\" muted loop autoplay playsinline preload=\"metadata\"><\/video><\/div><figcaption>LED panel · Aparecida de Goiânia version<\/figcaption><\/figure><figure class=\"w-richtext-align-fullwidth w-richtext-figure-type-video\"><div><video src=\"vid/san-led-gyn.mp4\" muted loop autoplay playsinline preload=\"metadata\"><\/video><\/div><figcaption>LED panel<\/figcaption><\/figure>", "cred": [["Client", "Saneago and Government of Goiás"], ["Concept &amp; Art Direction", "Gabriel Vilela"], ["Scope", "Campaign Concept<br>Art Direction<br>Out-of-Home<br>Busdoor<br>Press<br>Film<br>Digital<br>LED Panels"]], "credHead": true}};
 
-/* menu */
-const mb=document.getElementById('menuBtn'),ov=document.getElementById('overlay'),menu=document.getElementById('navMenu');
-const tl=mb.querySelector('.text-link'),btl=mb.querySelector('.block-text-link'),bg=mb.querySelector('.icon-menu-bg'),ic=mb.querySelector('.icon-menu');
-let open=false,hov=0,rotI=0,opT=1,mvB=0;
-const st={tx:0,sc:1,c:[254,250,247],io:1};
-const apply=()=>{tl.style.transform=`translate3d(${st.tx}px,0,0)`;tl.style.opacity=opT;btl.style.transform=`translate3d(${mvB}px,0,0)`;bg.style.transform=`scale(${st.sc})`;bg.style.backgroundColor=`rgb(${st.c.map(Math.round).join(',')})`;ic.style.opacity=st.io;ic.style.transform=`rotate(${rotI}deg)`};
-const hover=on=>{const f={...st,c:st.c.slice()},t=on?{tx:16,sc:.27,c:[158,222,249],io:0}:{tx:0,sc:1,c:[254,250,247],io:1};tween(400,0,k=>{st.tx=lerp(f.tx,t.tx,k);st.sc=lerp(f.sc,t.sc,k);st.c=f.c.map((v,i)=>lerp(v,t.c[i],k));st.io=lerp(f.io,t.io,k);apply()})};
-mb.addEventListener('mouseenter',()=>hover(true));mb.addEventListener('mouseleave',()=>hover(false));
-const inOutCirc=t=>t<.5?(1-Math.sqrt(1-4*t*t))/2:(Math.sqrt(1-Math.pow(-2*t+2,2))+1)/2;
-const setOpen=o=>{open=o;mb.setAttribute('aria-expanded',o);const f=[rotI,opT,mvB],t=o?[90,0,20]:[0,1,0];
- tween(400,0,k=>{rotI=lerp(f[0],t[0],k);opT=lerp(f[1],t[1],k);mvB=lerp(f[2],t[2],k);apply()},inOutCirc);
- if(o){ov.classList.add('open');ov.style.height=(document.documentElement.scrollHeight)+'px';menu.style.transition='none';menu.style.transform=`translateY(${-(menu.offsetHeight+10)}px)`;menu.offsetHeight;menu.style.transition='';menu.style.transform='translateY(0)'}
- else{menu.style.transform=`translateY(${-(menu.offsetHeight+10)}px)`;setTimeout(()=>{if(!open)ov.classList.remove('open')},400)}};
-mb.addEventListener('click',()=>setOpen(!open));
-mb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setOpen(!open)}});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&open)setOpen(false)});
-document.addEventListener('click',e=>{if(open&&!e.target.closest('#menuBtn')&&!e.target.closest('#navMenu'))setOpen(false)});
-apply();
-})();
-</script>
-</body>
-<script>
-/* Home interactions from the original ix2 config:
-   a-22 hero view, a-13 grid-hero scroll, a-16 transformed-hero scroll, a-20 project image scroll,
-   a-17/18 project image hover, a-8/9 link hover. */
-(()=>{
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const outQuad=t=>t*(2-t),inOutSine=t=>-(Math.cos(Math.PI*t)-1)/2,lerp=(a,b,k)=>a+(b-a)*k;
-const tween=(dur,delay,fn,ease=outQuad)=>{if(reduce){fn(1);return}const t0=performance.now()+delay;const s=n=>{const k=Math.min(1,Math.max(0,(n-t0)/dur));fn(ease(k));if(k<1)requestAnimationFrame(s)};requestAnimationFrame(s)};
-const prog=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight+r.height)))};
-const sm=(c,t)=>reduce?t:c+(t-c)*0.03;
-/* hero */
-const fH=document.querySelector('.flex-hero'),gH=document.getElementById('gHero'),sH=document.getElementById('sHero'),tH=document.getElementById('tHero');
-const rows=[1,2,3,4].map(i=>gH.querySelector('.grid-hero---row-'+i));
-const rx=[-15,-15,-15,-15],R0=[-5,-37,-13,-32];
-const imgs=[...gH.querySelectorAll('.image-hero')];let ix=-150;
-rows.forEach(r=>{r.style.opacity=0;r.style.transformStyle='preserve-3d'});
-const intro=[document.getElementById('hH'),document.getElementById('hP'),document.getElementById('hL')];
-intro.forEach(e=>{e.style.opacity=0;e.style.transform='translate3d(-65px,0,0)'});
-let g=0,gT=0,s=0,sT=0;
-const paint=()=>{const e=inOutSine(g);gH.style.transform=`translate3d(0,${lerp(20,0,e)}vh,0)`;
- rows.forEach((r,i)=>r.style.transform=`translate3d(0,${lerp(R0[i],0,e)}vh,0) rotateX(${rx[i]}deg)`);
- if(innerWidth>=992){const k=inOutSine(Math.min(1,s/0.5));fH.style.width=lerp(50,0,k)+'%';sH.style.transform=`translate3d(${lerp(40,0,k)}%,0,0) scale3d(${lerp(.8,1,k)},${lerp(.8,1,k)},1) rotateX(${lerp(15,0,k)}deg) rotateY(${lerp(-9,0,k)}deg) rotateZ(${lerp(32,0,k)}deg)`}else{fH.style.width='';sH.style.transform=''}
- imgs.forEach(im=>im.style.transform=`translate3d(${ix}px,0,0)`)};
-rows.forEach((r,i)=>tween(1000,100*(i+1),k=>{rx[i]=lerp(-15,0,k);r.style.opacity=k}));
-tween(1000,100,k=>{ix=lerp(-150,0,k)});
-[[0,600],[1,800],[2,1000]].forEach(([i,d])=>tween(1000,d,k=>{intro[i].style.opacity=k;intro[i].style.transform=`translate3d(${lerp(-65,0,k)}px,0,0)`}));
-/* project images */
-const lb=[...document.querySelectorAll('.link-block-image-project')];const ly=lb.map(()=>2),lyT=lb.map(()=>2);
-const big=innerWidth>767;
-const prog16=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/r.height))};
-g=gT=prog(gH);s=sT=prog16(tH);
-const loop=()=>{gT=prog(gH);sT=prog16(tH);g=sm(g,gT);s=sm(s,sT);paint();
- lb.forEach((el,i)=>{lyT[i]=lerp(2,-2,prog(el.closest('.collection-item')));ly[i]=sm(ly[i],lyT[i]);el.style.transform=`translate3d(0,${ly[i]}vw,0)`});
- requestAnimationFrame(loop)};loop();
-lb.forEach(el=>{const b=el.querySelector('.block-image-project'),ims=el.querySelectorAll('.image-project,.cover-video');let a=1,c=1;
- const go=on=>{const fa=a,fc=c;tween(400,0,k=>{a=lerp(fa,on?.95:1,k);c=lerp(fc,on?1.1:1,k);b.style.transform=`scale(${a})`;ims.forEach(x=>x.style.transform=`scale(${c})`)})};
- el.addEventListener('mouseenter',()=>go(true));el.addEventListener('mouseleave',()=>go(false))});
+const fig=(inner,cap)=>`<figure>${inner}${cap?`<figcaption>${esc(cap)}</figcaption>`:''}</figure>`;
+const img=s=>`<img src="${s}" alt="" loading="lazy">`;
+const vctl=(s,p)=>`<video src="${s}"${p?` poster="${p}"`:''} controls playsinline preload="metadata"></video>`;
+const vloop=(s,p)=>`<video src="${s}"${p?` poster="${p}"`:''} muted loop autoplay playsinline preload="metadata"></video>`;
+function mediaHTML([t,a,b,c]){
+ if(t==='i')return fig(img(a),b);
+ if(t==='ti')return fig(`<div class="tall">${img(a)}</div>`,b);
+ if(t==='v')return fig(vctl(a,b),c);
+ if(t==='tv')return fig(`<div class="tall">${vctl(a,b)}</div>`,c);
+ if(t==='loop')return fig(vloop(a,b),c);
+ if(t.startsWith('row')){const n=t[3],isV=t.endsWith('v');return fig(`<div class="row c${n}">${a.map(s=>isV?vctl(s+'.mp4',s+'.jpg'):img(s)).join('')}</div>`,b)}
+ return '';
+}
+function ytFallback(){
+ document.querySelectorAll('#pMedia iframe[src*="youtube.com/embed/"]').forEach(f=>{
+  const id=f.src.split('/embed/')[1].split('?')[0];const box=f.parentElement;box.classList.add('yt');
+  const a=document.createElement('a');a.className='yt-link';a.href='https://www.youtube.com/watch?v='+id;a.target='_blank';a.rel='noopener';a.innerHTML='<span>▶</span>Watch on YouTube';box.insertBefore(a,f);
+ });
+}
+document.addEventListener('securitypolicyviolation',e=>{if(/youtube/.test(e.blockedURI||''))document.querySelectorAll('#pMedia .yt iframe').forEach(f=>f.remove())});
+const isOpen=()=>$('#proj').classList.contains('on');
+function openProject(id){
+ const i=P.findIndex(p=>p.id===id);if(i<0)return;const p=P[i];
+ const K=CASES[p.id];
+ if(K){
+  $('#pSide').innerHTML=`<h1 id="pTitle">${esc(p.title)}</h1><div class="desc">${K.intro.map(t=>`<p>${t}</p>`).join('')}</div><div class="pills">${K.meta.map(t=>`<span class="pill label">${t}</span>`).join('')}</div>`;
+  $('#pMedia').innerHTML=`<figure class="hero">${K.hero}</figure><div class="rich">${K.body}${K.cred.length?`<div class="credits">${K.credHead?'<h4>Project</h4>':''}<dl>${K.cred.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>`:''}</div>`;
+  ytFallback();
+ }else{
+ $('#pSide').innerHTML=`<h1 id="pTitle">${esc(p.title)}</h1><div class="desc">${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div><div class="pills">${p.tags.map(t=>`<span class="pill label">${esc(t)}</span>`).join('')}</div><div class="cred">${p.cred.map(([k,v])=>`<b>${esc(k)}</b><span>${esc(v)}</span>`).join('')}</div>`;
+ $('#pMedia').innerHTML=p.media.map(mediaHTML).join('');
+ }
+ $('#pPrev').href='#'+P[(i-1+N)%N].id;$('#pNext').href='#'+P[(i+1)%N].id;
+ $('#pScroll').scrollTop=0;prog();
+ $('#proj').classList.add('on');$('#gl').classList.add('off');$('#labels').style.opacity=0;
+ document.title=p.title+' — Gabriel Vilela';
+ S.active=i;
+}
+function closeProject(){
+ if(!isOpen())return;
+ $('#proj').classList.remove('on');$('#gl').classList.remove('off');
+ document.querySelectorAll('#pMedia video').forEach(v=>v.pause());
+ setTimeout(()=>{if(!isOpen())$('#pMedia').innerHTML=''},450);
+ document.title='Gabriel Vilela';
+}
+function prog(){const s=$('#pScroll'),m=s.scrollHeight-s.clientHeight;$('#progArc').style.strokeDashoffset=66*(1-(m>0?s.scrollTop/m:0))}
+$('#pScroll').addEventListener('scroll',prog,{passive:true});
+$('#close').addEventListener('click',()=>{location.hash=view.base||''});
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&(isOpen()||view.panel))location.hash=view.base||'';
+ if(!isOpen()&&!view.panel&&view.base!=='full'){if(e.key==='ArrowRight')nudge(1);if(e.key==='ArrowLeft')nudge(-1)}});
 
-/* vertical covers */
-const items=[...document.querySelectorAll('.collection-item')];
-const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&v.offsetParent){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:0.1});
-const setMode=()=>{const vert=innerWidth<1200;items.forEach(it=>{const v=it.querySelector('.cover-video');if(!v)return;it.classList.toggle('is-vertical',vert);if(vert){vio.observe(v)}else{vio.unobserve(v);v.pause()}})};
-setMode();addEventListener('resize',setMode);
-/* .link hover */
-document.querySelectorAll('.link').forEach(el=>{const ci=el.querySelector('.circle'),tl=el.querySelector('.text-link');let sc=1,x=0,col=[245,211,113];
- const go=on=>{const f=[sc,x,col.slice()],t=on?[.5,-8,[158,222,249]]:[1,0,[245,211,113]];tween(300,0,k=>{sc=lerp(f[0],t[0],k);x=lerp(f[1],t[1],k);col=f[2].map((v,i)=>lerp(v,t[2][i],k));ci.style.transform=`scale(${sc})`;ci.style.backgroundColor=`rgb(${col.map(Math.round)})`;tl.style.transform=`translate3d(${x}px,0,0)`})};
- el.addEventListener('mouseenter',()=>go(true));el.addEventListener('mouseleave',()=>go(false))});
-})();
+/* ---------- routing ---------- */
+const view={base:'',panel:''};
+const S={active:0,ring:0,ringT:0,cards:1,cardsT:1};
+function route(){
+ const h=location.hash.slice(1);
+ const isProj=P.some(p=>p.id===h);
+ if(h==='full'||h==='')view.base=h;
+ view.panel=(h==='profile'||h==='contact')?h:'';
+ if(isProj){if(S.ready||true){snapTo(P.findIndex(p=>p.id===h));openProject(h)}}else closeProject();
+ const full=view.base==='full'&&!isProj&&!view.panel;
+ $('#full').classList.toggle('on',full);if(!full)peek.classList.remove('on');
+ $('#profile').classList.toggle('on',view.panel==='profile');
+ $('#contact').classList.toggle('on',view.panel==='contact');
+ $('#featLink').classList.toggle('dim',view.base==='full');$('#fullLink').classList.toggle('dim',view.base!=='full');
+ const pb=$('#profBtn'),cb=$('#contBtn');
+ pb.textContent=view.panel==='profile'?'Close':'Profile';pb.classList.toggle('dim',view.panel==='profile');
+ cb.textContent=view.panel==='contact'?'Close':'Contact';cb.classList.toggle('dim',view.panel==='contact');
+ $('#labels').style.opacity=(isProj||full)?0:1;
+ S.cardsT=full?0:1;
+ $('#gl').classList.toggle('off',full||isProj);
+ S.ringT=view.panel?1:0;
+}
+$('#profBtn').addEventListener('click',()=>{location.hash=view.panel==='profile'?(view.base||''):'profile'});
+$('#contBtn').addEventListener('click',()=>{location.hash=view.panel==='contact'?(view.base||''):'contact'});
+addEventListener('hashchange',route);
+
+/* ---------- 3D scene ---------- */
+const canvas=$('#gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setClearColor(0x000000,1);
+const scene=new THREE.Scene();
+/* ring of screens: radius R, camera inside it, off-centre, looking at the wall */
+const R=80,W=17.614,H=9.908,GAP=0.2424,STEP=(W+GAP)/R,BASE=0.1133;
+const camera=new THREE.PerspectiveCamera(64.06,1,0.1,400);
+camera.rotation.order='YXZ';camera.position.set(3.411,2.2016,-61.908);camera.rotation.set(-0.1152,-0.314,0);
+/* the ring is not round: its radius follows a gentle sine wave, fitted to the reference frame */
+const WA=2.384,WK=18.2855,WP=-2.9024,BC0=WK,BS0=WP;
+const U={uBA:{value:WA},uBC:{value:BC0},uBS:{value:BS0},uMA:{value:0},uMouse:{value:new THREE.Vector2(9,9)},uAsp:{value:1},uMpx:{value:new THREE.Vector2(-999,-999)},uRes:{value:900}};
+const bulge=a=>-U.uBA.value*Math.sin(U.uBC.value*a+U.uBS.value);
+
+/* grid floor */
+const FLOOR=-H/2-0.6;
+const floorMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uOp:{value:1},uCam:{value:camera.position},uYaw:{value:-.314}},
+ vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:`varying vec3 vW;uniform float uOp,uYaw;uniform vec3 uCam;
+ void main(){float cy=cos(uYaw),sy=sin(uYaw);vec2 q=vW.xz-uCam.xz;vec2 c=vec2(cy*q.x-sy*q.y,sy*q.x+cy*q.y)/2.2;vec2 g=abs(fract(c-.5)-.5)/fwidth(c);float l=1.-min(min(g.x,g.y),1.);
+ float d=length(vW.xz-uCam.xz);float f=smoothstep(170.,14.,d);
+ gl_FragColor=vec4(vec3(1.),l*f*.13*uOp);}`});
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(600,600),floorMat);floor.rotation.x=-Math.PI/2;floor.position.y=FLOOR;scene.add(floor);floor.visible=false;
+/* the visible floor grid is drawn in screen space: a projective map measured line by line from the reference
+   at 1440x900 (GW) and at 760x860 (GN); other window shapes blend between the two */
+const GW=[0.270336,0.07245495,-0.0003022607,0.04447258,0.9120782,-0.2710164,-2.30495e-05,0.1198093,0.0001998541];
+const GN=[0.217784,-0.05394675,6.160749e-05,0.03665482,0.9412179,-0.2164915,6.419346e-05,0.1247258,5.968376e-08];
+const gridMat=new THREE.ShaderMaterial({transparent:true,depthTest:false,depthWrite:false,
+ uniforms:{uG:{value:new THREE.Matrix3()},uRes:{value:new THREE.Vector2(1,1)},uDpr:{value:1},uOp:{value:1},uK:{value:1},uRefl:{value:null},uYb:{value:new Float32Array(48).fill(-1)},uRK:{value:.26}},
+ vertexShader:`void main(){gl_Position=vec4(position.xy,0.,1.);}`,
+ fragmentShader:`uniform mat3 uG;uniform vec2 uRes;uniform float uDpr,uOp,uK,uRK;uniform sampler2D uRefl;uniform float uYb[48];
+ void main(){vec2 p=gl_FragCoord.xy/uDpr;p.y=uRes.y-p.y;
+  vec3 q=vec3((p.x-uRes.x*.5)/uRes.y,(p.y-uRes.y*.5)/uRes.y,1.);vec3 g=uG*q;
+  if(g.z<=0.){gl_FragColor=vec4(0.);return;}
+  vec2 uv=g.xy/g.z;vec2 fw=fwidth(uv)*1.05;vec2 l=abs(fract(uv-.5)-.5)/fw;float line=1.-min(min(l.x,l.y),1.);
+  float yn=q.y;float a=clamp(.13-(yn-.3)*.25,.085,.13)*smoothstep(.02,.12,yn)*uK;
+  /* the floor picks up the screens above it: mirror the screen image about each screen's bottom edge */
+  vec2 sp=p/uRes;int ci=int(clamp(sp.x*48.,0.,47.));float yb=uYb[ci];
+  if(yb>0.&&sp.y>yb){float d=sp.y-yb;vec3 r=texture2D(uRefl,vec2(sp.x,1.-(yb-d))).rgb;float L=dot(r,vec3(.3,.59,.11));a+=uRK*L*exp(-d/.12);}
+  gl_FragColor=vec4(1.,1.,1.,line*a*uOp);}`});
+const gridScene=new THREE.Scene(),gridCam=new THREE.Camera();
+gridScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),gridMat));
+renderer.autoClear=false;
+
+/* screens */
+const cardVS=`varying vec2 vUv;varying float vM;uniform float uA,uR,uBA,uBC,uBS,uMA,uAsp;uniform vec2 uMouse;
+float bul(float a){return -uBA*sin(uBC*a+uBS);}
+void main(){vUv=uv;float a=uA+position.x/uR;float r=uR-bul(a);vec3 p=vec3(r*sin(a),position.y,-r*cos(a));
+ vec4 c=projectionMatrix*viewMatrix*vec4(p,1.);vec2 n=c.xy/c.w;vec2 dd=(n-uMouse)*vec2(uAsp,1.);float m=exp(-dot(dd,dd)/.012);vM=m;
+ r-=uMA*.25*m;p=vec3(r*sin(a),position.y,-r*cos(a));gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`;
+const cardFS=`varying vec2 vUv;varying float vM;uniform sampler2D map;uniform float uImg,uOp,uReady,uMA,uRes;uniform vec2 uSize,uMpx;
+float sdb(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+void main(){
+ vec2 p=(vUv-.5)*uSize;float d=sdb(p,uSize*.5,.42);float aa=fwidth(d);float a=smoothstep(aa,-aa,d);
+ float asp=uSize.x/uSize.y;
+ /* lens: a round magnifying bubble at the pointer, strength from pointer speed */
+ vec2 dp=gl_FragCoord.xy-uMpx;float L=length(dp)/uRes;float rad=.105;
+ float f=1.-smoothstep(rad*.25,rad,L);f*=f;float k=uMA*f;
+ float tw=k*1.1;vec2 off=-dp*k*.62;off=vec2(cos(tw)*off.x-sin(tw)*off.y,sin(tw)*off.x+cos(tw)*off.y);
+ vec2 uv=vUv+dFdx(vUv)*off.x+dFdy(vUv)*off.y;
+ vec2 cs=asp>uImg?vec2(1.,uImg/asp):vec2(asp/uImg,1.);vec2 cuv=(uv-.5)*cs+.5;
+ vec2 ks=asp>uImg?vec2(asp/uImg,1.):vec2(1.,uImg/asp);vec2 kuv=(uv-.5)*ks+.5;
+ vec3 col=texture2D(map,cuv,5.5).rgb*.8;
+ if(kuv.x>=0.&&kuv.x<=1.&&kuv.y>=0.&&kuv.y<=1.)col=texture2D(map,kuv).rgb;
+ col=mix(vec3(.08),col,uReady);
+ col*=.86+.14*smoothstep(0.,1.,vUv.y);
+ gl_FragColor=vec4(col,a*uOp);}`;
+const loader=new THREE.TextureLoader();
+const cards=P.map((p,i)=>{
+ const mat=new THREE.ShaderMaterial({transparent:true,vertexShader:cardVS,fragmentShader:cardFS,side:THREE.DoubleSide,
+  uniforms:Object.assign({map:{value:null},uA:{value:0},uR:{value:R},uImg:{value:1.31},uOp:{value:1},uReady:{value:0},uSize:{value:new THREE.Vector2(W,H)}},U)});
+ const geo=new THREE.PlaneGeometry(W,H,96,48);
+ const mesh=new THREE.Mesh(geo,mat);mesh.frustumCulled=false;scene.add(mesh);
+ const lab=document.createElement('div');lab.className='lab';lab.textContent=p.title;
+ const arr=document.createElement('div');arr.className='arr';arr.textContent='→';
+ $('#labels').append(lab,arr);
+ const c={mesh,mat,lab,arr,ready:0,poly:[]};
+ loader.load(p.cover,t=>{t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=8;if(!c.vt){mat.uniforms.map.value=t;mat.uniforms.uImg.value=t.image.width/t.image.height}c.ready=1});
+ /* campaign film playing on the screen (muted loop); the still cover shows until it starts */
+ if(p.video){const el=document.createElement('video');el.src=p.video;el.muted=true;el.loop=true;el.playsInline=true;el.preload='auto';el.crossOrigin='anonymous';
+  el.addEventListener('playing',()=>{if(c.vt)return;const vt=new THREE.VideoTexture(el);vt.minFilter=THREE.LinearFilter;vt.generateMipmaps=false;c.vt=vt;mat.uniforms.map.value=vt;mat.uniforms.uImg.value=16/9;c.ready=1});
+  c.video=el;el.play().catch(()=>{});}
+ return c;
+});
+
+/* chrome ring (profile / contact) */
+const cubeRT=new THREE.WebGLCubeRenderTarget(256,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});
+const cubeCam=new THREE.CubeCamera(0.1,300,cubeRT);scene.add(cubeCam);
+const ring=new THREE.Group();scene.add(ring);ring.visible=false;
+const torus=new THREE.Mesh(new THREE.TorusGeometry(2.8,0.48,96,220),new THREE.MeshStandardMaterial({color:0xffffff,metalness:1,roughness:.16,envMap:cubeRT.texture,envMapIntensity:1.25}));
+const disc=new THREE.Mesh(new THREE.CircleGeometry(2.45,128),new THREE.MeshBasicMaterial({color:0x000000}));disc.position.z=-.1;
+ring.add(torus,disc);
+scene.add(new THREE.AmbientLight(0xffffff,.1));
+/* warm light sources outside the view, only seen in the ring's reflections */
+const fwd=new THREE.Vector3();camera.getWorldDirection(fwd);
+const warm=(col,w,h,pos)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide}));m.position.copy(pos);m.lookAt(camera.position.clone().addScaledVector(fwd,6.5));scene.add(m);return m};
+warm(0x9c7440,60,40,camera.position.clone().addScaledVector(fwd,-30));
+warm(0xb8a58a,40,10,camera.position.clone().addScaledVector(fwd,7).add(new THREE.Vector3(0,22,0)));
+warm(0x3a2a1a,80,30,camera.position.clone().addScaledVector(fwd,7).add(new THREE.Vector3(0,-60,0)));
+
+/* ---------- interaction ---------- */
+let rot=0,rotT=0,wheelT=0;
+const wrap=v=>{const lo=-3.5*STEP,span=N*STEP;return ((v-lo)%span+span)%span+lo};
+function snapTo(i){const cur=Math.round(rotT/STEP);let d=((i-cur)%N+N)%N;if(d>N/2)d-=N;rotT=(cur+d)*STEP}
+function nudge(d){rotT=Math.round(rotT/STEP)*STEP+d*STEP}
+const blocked=()=>isOpen()||view.panel||view.base==='full';
+addEventListener('wheel',e=>{if(blocked())return;const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;rotT+=d*0.00055;clearTimeout(wheelT);wheelT=setTimeout(()=>{rotT=Math.round(rotT/STEP)*STEP},140)},{passive:true});
+let down=null,moved=0,mx=-1,my=-1,hovered=-1;
+canvas.addEventListener('pointerdown',e=>{if(blocked())return;mx=e.clientX;my=e.clientY;down={x:e.clientX,r:rotT,hit:pick(e.clientX,e.clientY)};moved=0;canvas.setPointerCapture(e.pointerId)});
+let mvAmt=0;
+canvas.addEventListener('pointermove',e=>{if(mx>=0)mvAmt=Math.min(1,mvAmt+Math.hypot(e.clientX-mx,e.clientY-my)/innerHeight*1.6);mx=e.clientX;my=e.clientY;if(down){const dx=e.clientX-down.x;moved=Math.max(moved,Math.abs(dx));rotT=down.r-dx*0.00042*(1440/innerWidth)}});
+canvas.addEventListener('pointerup',e=>{if(!down)return;const h=pick(e.clientX,e.clientY);if(moved<8&&h>=0&&h===down.hit)location.hash=P[h].id;else rotT=Math.round(rotT/STEP)*STEP;down=null});
+canvas.addEventListener('pointerleave',()=>{mx=-1});
+canvas.addEventListener('pointercancel',()=>{down=null});
+const polys=[];
+function pick(x,y){for(let i=0;i<polys.length;i++){const p=polys[i];if(p&&p.every(q=>q[2]<1)&&inPoly(x,y,p))return i}return -1}
+const inPoly=(x,y,pts)=>{let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const [xi,yi]=pts[i],[xj,yj]=pts[j];if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c};
+
+/* camera fitted to the reference at two window shapes (1440x900 and 760x860); in between it blends */
+const CAMW={p:[3.411,2.2016,-61.908],y:-0.314,x:-0.1152,f:64.06},CAMN={p:[7.1816,2.4416,-59.9896],y:-0.1046,x:-0.1231,f:77.52};
+const reflRT=new THREE.WebGLRenderTarget(2,2);gridMat.uniforms.uRefl.value=reflRT.texture;
+function resize(){renderer.setSize(innerWidth,innerHeight,false);reflRT.setSize(Math.ceil(innerWidth/2),Math.ceil(innerHeight/2));const asp=innerWidth/innerHeight;camera.aspect=asp;
+ const t=Math.min(1,Math.max(0,(asp-.8837)/(1.6-.8837))),L=(a,b)=>b+(a-b)*t;
+ camera.position.set(L(CAMW.p[0],CAMN.p[0]),L(CAMW.p[1],CAMN.p[1]),L(CAMW.p[2],CAMN.p[2]));
+ camera.rotation.set(L(CAMW.x,CAMN.x),L(CAMW.y,CAMN.y),0);camera.fov=L(CAMW.f,CAMN.f);camera.updateProjectionMatrix();
+ floorMat.uniforms.uYaw.value=camera.rotation.y;
+ const G=GW.map((v,i)=>GN[i]+(v-GN[i])*t);gridMat.uniforms.uG.value.set(...G);
+ gridMat.uniforms.uRes.value.set(innerWidth,innerHeight);gridMat.uniforms.uDpr.value=renderer.getPixelRatio();gridMat.uniforms.uK.value=.48+.52*t}
+addEventListener('resize',resize);resize();
+
+/* ---------- loop ---------- */
+const v=new THREE.Vector3();
+function scr(a,x,y){const t=a+x/R,r=R-bulge(t);v.set(r*Math.sin(t),y,-r*Math.cos(t)).project(camera);return [(v.x*.5+.5)*innerWidth,(-v.y*.5+.5)*innerHeight,v.z]}
+let last=performance.now();
+function tick(now){
+ requestAnimationFrame(tick);
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(isOpen()&&$('#gl').classList.contains('off')&&S.ring<.01)return;
+ const prevRot=rot;rot+=(rotT-rot)*Math.min(1,dt*7);
+ /* scroll deformation: the ring bows more the faster it moves */
+ const vel=dt>0?(rot-prevRot)/dt:0,sp=Math.min(1,Math.abs(vel)*2.4);
+ U.uBA.value+=((WA*(1+sp*.9))-U.uBA.value)*Math.min(1,dt*6);
+ U.uBS.value+=((WP-Math.sign(vel)*sp*.5)-U.uBS.value)*Math.min(1,dt*6);
+ /* cursor: soft dent in the screens that trails the pointer */
+ const live=mx>=0&&!blocked()&&!down;
+ if(live){const nx=mx/innerWidth*2-1,ny=-(my/innerHeight)*2+1;const m=U.uMouse.value;if(m.x>8){m.set(nx,ny)}else{m.x+=(nx-m.x)*Math.min(1,dt*12);m.y+=(ny-m.y)*Math.min(1,dt*12)}
+  U.uMpx.value.set((m.x*.5+.5)*innerWidth*renderer.getPixelRatio(),(m.y*.5+.5)*innerHeight*renderer.getPixelRatio());}
+ mvAmt*=Math.exp(-dt/1.1);
+ U.uMA.value+=((live?mvAmt:0)-U.uMA.value)*Math.min(1,dt*10);
+ U.uAsp.value=innerWidth/innerHeight;U.uRes.value=innerHeight*renderer.getPixelRatio();
+ S.cards+=(S.cardsT-S.cards)*Math.min(1,dt*6);
+ S.ring+=(S.ringT-S.ring)*Math.min(1,dt*(S.ringT?3:5));
+ hovered=-1;
+ cards.forEach((c,i)=>{
+  const off=wrap(i*STEP-rot),a=BASE+off,slot=off/STEP;
+  const vis=slot>-1.6&&slot<2.5&&S.cards>.02;
+  c.mesh.visible=vis;if(c.video){if(vis&&!isOpen()&&c.video.paused)c.video.play().catch(()=>{});else if((!vis||isOpen())&&!c.video.paused)c.video.pause();}
+  c.mat.uniforms.uA.value=a;c.mat.uniforms.uOp.value=S.cards;
+  c.mat.uniforms.uReady.value+=(c.ready-c.mat.uniforms.uReady.value)*Math.min(1,dt*4);
+  if(!vis){polys[i]=null;c.lab.style.display=c.arr.style.display='none';return}
+  /* screen outline for hover */
+  const poly=[];for(let k=0;k<=8;k++)poly.push(scr(a,-W/2+W*k/8,H/2));for(let k=8;k>=0;k--)poly.push(scr(a,-W/2+W*k/8,-H/2));polys[i]=poly;
+  if(mx>=0&&!down&&!view.panel&&view.base!=='full'&&poly.every(p=>p[2]<1)&&inPoly(mx,my,poly))hovered=i;
+  const L=scr(a,-W/2+.7,-H/2+.62),A=scr(a,W/2-.95,-H/2+.68);
+  const on=(q)=>q[2]<1&&q[0]>-200&&q[0]<innerWidth+50;
+  c.lab.style.display=on(L)?'block':'none';c.arr.style.display=on(A)?'block':'none';
+  c.lab.style.transform=`translate(${L[0]}px,${L[1]}px) translate(0,-100%)`;
+  c.arr.style.transform=`translate(${A[0]}px,${A[1]}px) translate(-50%,-100%)`;
+ });
+ canvas.style.cursor=down&&moved>3?'grabbing':'grab';
+ floorMat.uniforms.uOp.value=S.cards;gridMat.uniforms.uOp.value=S.cards;
+ /* ring */
+ ring.visible=S.ring>.01;
+ if(ring.visible){
+  camera.getWorldDirection(fwd);
+  const e=1-Math.pow(1-S.ring,3);
+  ring.position.copy(camera.position).addScaledVector(fwd,6.5);ring.lookAt(camera.position);
+  ring.scale.setScalar(.55+.45*e);torus.rotation.z=(1-e)*1.2;
+  torus.material.opacity=1;ring.position.y+= (1-e)*-1.2;
+  ring.visible=false;floor.visible=true;cubeCam.position.copy(ring.position);renderer.autoClear=true;cubeCam.update(renderer,scene);renderer.autoClear=false;ring.visible=true;floor.visible=false;
+ }
+ /* screen bottoms per column, for the floor reflection */
+ const yb=gridMat.uniforms.uYb.value;yb.fill(-1);
+ cards.forEach(c=>{if(!c.mesh.visible)return;const a=c.mat.uniforms.uA.value;for(let k=0;k<=24;k++){const q=scr(a,-W/2+W*k/24,-H/2);if(q[2]>=1)continue;const ci=Math.floor(q[0]/innerWidth*48);if(ci<0||ci>47)continue;const yy=q[1]/innerHeight;if(yy>yb[ci])yb[ci]=yy}});
+ renderer.setRenderTarget(reflRT);renderer.setClearColor(0x000000,1);renderer.clear();renderer.render(scene,camera);renderer.setRenderTarget(null);
+ renderer.clear();renderer.render(gridScene,gridCam);renderer.render(scene,camera);
+}
+route();requestAnimationFrame(tick);
+}
 </script>
 </body>
 </html>
