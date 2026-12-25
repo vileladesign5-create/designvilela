@@ -31,6 +31,7 @@ button{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;
 .corner .dim{opacity:.5}
 .corner a:hover,.corner button:hover{opacity:1}
 #labels{position:fixed;inset:0;pointer-events:none;z-index:5;transition:opacity .4s}
+.lab,.arr{opacity:0!important;pointer-events:none}
 .lab{position:absolute;left:0;top:0;font-size:1.667rem;font-weight:500;letter-spacing:-.01em;white-space:nowrap;color:#fff;text-shadow:0 0 1.875rem rgba(0,0,0,.35);will-change:transform}
 .arr{position:absolute;left:0;top:0;width:2.083rem;height:2.083rem;border-radius:50%;background:#000;color:#fff;font-size:1.042rem;line-height:2.083rem;text-align:center;will-change:transform}
 
@@ -342,7 +343,7 @@ float bul(float a){return -uBA*sin(uBC*a+uBS);}
 void main(){vUv=uv;float a=uA+position.x/uR;float r=uR-bul(a);vec3 p=vec3(r*sin(a),position.y,-r*cos(a));
  vec4 c=projectionMatrix*viewMatrix*vec4(p,1.);vec2 n=c.xy/c.w;vec2 dd=(n-uMouse)*vec2(uAsp,1.);float m=exp(-dot(dd,dd)/.012);vM=m;
  r-=uMA*.25*m;p=vec3(r*sin(a),position.y,-r*cos(a));gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`;
-const cardFS=`varying vec2 vUv;varying float vM;uniform sampler2D map;uniform float uImg,uOp,uReady,uMA,uRes;uniform vec2 uSize,uMpx;
+const cardFS=`varying vec2 vUv;varying float vM;uniform sampler2D map,uLab;uniform float uImg,uOp,uReady,uMA,uRes;uniform vec2 uSize,uMpx;
 float sdb(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 void main(){
  vec2 p=(vUv-.5)*uSize;float d=sdb(p,uSize*.5,.42);float aa=fwidth(d);float a=smoothstep(aa,-aa,d);
@@ -358,11 +359,25 @@ void main(){
  if(kuv.x>=0.&&kuv.x<=1.&&kuv.y>=0.&&kuv.y<=1.)col=texture2D(map,kuv).rgb;
  col=mix(vec3(.08),col,uReady);
  col*=.86+.14*smoothstep(0.,1.,vUv.y);
+ /* campaign name + arrow, painted on the screen so they bend, wave and lens with it */
+ vec4 lb=texture2D(uLab,uv);col=mix(col,lb.rgb,lb.a);
  gl_FragColor=vec4(col,a*uOp);}`;
 const loader=new THREE.TextureLoader();
+/* label layer: 2048x1024 canvas drawn squashed (1152->1024) and stretched back on the 16:9 screen */
+const LK=2048/W,LSY=1024/1152,labTex=[];
+function drawLabel(cv,title){const x=cv.getContext('2d');x.setTransform(1,0,0,LSY,0,0);x.clearRect(0,0,2048,1152);
+ const fs=Math.round(.44*LK);x.font=`500 ${fs}px Geist, ui-sans-serif, system-ui, sans-serif`;x.textBaseline='alphabetic';x.fillStyle='#fff';
+ x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=.5*LK*LSY;
+ x.fillText(title,.7*LK,1152-.62*LK-fs*.3);
+ x.shadowBlur=0;const r=.275*LK,cx=2048-.95*LK,cy=1152-.68*LK-r;x.fillStyle='#000';x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill();
+ x.fillStyle='#fff';x.font=`500 ${Math.round(.27*LK)}px Geist, ui-sans-serif, system-ui, sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('→',cx,cy+r*.04);x.textAlign='left';}
+function labelTex(title){const cv=document.createElement('canvas');cv.width=2048;cv.height=1024;drawLabel(cv,title);
+ const t=new THREE.CanvasTexture(cv);t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=8;labTex.push([t,cv,title]);return t}
+const redrawLabels=()=>labTex.forEach(([t,cv,ti])=>{drawLabel(cv,ti);t.needsUpdate=true});
+if(document.fonts)document.fonts.load('500 40px Geist').then(redrawLabels).catch(()=>{});
 const cards=P.map((p,i)=>{
  const mat=new THREE.ShaderMaterial({transparent:true,vertexShader:cardVS,fragmentShader:cardFS,side:THREE.DoubleSide,
-  uniforms:Object.assign({map:{value:null},uA:{value:0},uR:{value:R},uImg:{value:1.31},uOp:{value:1},uReady:{value:0},uSize:{value:new THREE.Vector2(W,H)}},U)});
+  uniforms:Object.assign({map:{value:null},uLab:{value:labelTex(p.title)},uA:{value:0},uR:{value:R},uImg:{value:1.31},uOp:{value:1},uReady:{value:0},uSize:{value:new THREE.Vector2(W,H)}},U)});
  const geo=new THREE.PlaneGeometry(W,H,96,48);
  const mesh=new THREE.Mesh(geo,mat);mesh.frustumCulled=false;scene.add(mesh);
  const lab=document.createElement('div');lab.className='lab';lab.textContent=p.title;
